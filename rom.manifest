@@ -1,0 +1,12 @@
+{
+    "title":  "EMS-VOYNICH-BENCH",
+    "sku":  "elle.evb",
+    "profile":  "desk",
+    "width":  1280,
+    "height":  800,
+    "debug":  false,
+    "port":  43164,
+    "spawn": "python prod\\voynich_sys\\server.py",
+    "health": "http://127.0.0.1:43164/api/health",
+    "description":  "EMS Voynich bench. Yale MS 408 folios and the ZL EVA transcription are read; notes and vellum drawings are ours."
+}

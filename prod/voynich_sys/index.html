@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>EMS-VOYNICH-BENCH</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/app.css?v=4" />
+  <script src="/skins/dsc-load.js?v=5" data-rom="elle.evb" data-pick data-default="native" data-launcher="/skins/"></script>
+</head>
+<body>
+  <header class="dex-shell" data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
+    <span class="dex-shell-spine" aria-hidden="true"></span>
+    <span class="deck-chip dex-shell-chip" data-deck-menu title="EMS · Deck menu (Alt+M)">EMS</span>
+    <span class="deck-title dex-shell-mark" data-shell-stamp="ON FILE">EMS VOYNICH BENCH</span>
+    <span class="deck-spacer"></span>
+    <span class="dex-shell-tape" aria-hidden="true"></span>
+    <div data-deck-window-controls></div>
+  </header>
+
+  <div class="bar" id="topbar">
+    <button type="button" data-deck-menu data-dsc-pick-chip title="Theme">Theme</button>
+    <button type="button" id="toggle-browser" title="Show or hide the folio browser">Folios</button>
+    <button type="button" id="prev-folio" title="Previous folio">&#9664;</button>
+    <span id="folio-title" class="folio-title">Yale Beinecke MS 408</span>
+    <button type="button" id="next-folio" title="Next folio">&#9654;</button>
+    <span class="sep"></span>
+    <button type="button" id="toggle-vellum" title="Draw and write on the vellum">Draw on vellum</button>
+    <button type="button" id="toggle-trans" title="Show or hide the EVA transcription">Transcription</button>
+    <span class="spacer"></span>
+    <span id="saved-count" class="saved-count"></span>
+    <button type="button" id="download-all" class="gold">Download All Folios</button>
+  </div>
+
+  <div class="dl" id="dl-panel" hidden>
+    <span id="dl-text">Download All Folios</span>
+    <div class="dl-track"><div class="dl-fill" id="dl-fill"></div></div>
+    <button type="button" id="dl-pause">Pause</button>
+    <button type="button" id="dl-cancel">Cancel</button>
+    <button type="button" id="dl-close" title="Hide">&#10005;</button>
+  </div>
+
+  <main class="work">
+    <aside class="browser" id="browser">
+      <div class="search-row">
+        <input type="text" id="search" placeholder="folio (f1r) or EVA word (daiin)" spellcheck="false" autocomplete="off" />
+        <button type="button" id="search-clear" title="Clear search">&#10005;</button>
+      </div>
+      <div class="sections" id="sections"></div>
+      <div class="search-note" id="search-note" hidden></div>
+      <div class="thumbs" id="thumbs"></div>
+    </aside>
+
+    <div class="col-split" id="split-browser" data-col="browser" role="separator" aria-orientation="vertical" aria-label="Resize the folio browser" title="Drag to resize the folio browser · double-click to reset" tabindex="0"></div>
+
+    <section class="stage-col">
+      <div class="tools" id="view-tools">
+        <span class="tool-label">Zoom</span>
+        <button type="button" id="zoom-out" title="Zoom out">&minus;</button>
+        <input type="range" id="zoom-slider" class="zoom-slider" min="25" max="500" step="1" value="100" aria-label="Zoom" title="Zoom" />
+        <button type="button" id="zoom-in" title="Zoom in">+</button>
+        <span id="zoom-read" class="readout">100%</span>
+        <button type="button" id="view-fit">Fit</button>
+        <button type="button" id="view-100">100%</button>
+        <span class="sep"></span>
+        <span class="pop-wrap">
+          <button type="button" id="rot-btn" class="pop-btn" aria-haspopup="true" aria-expanded="false" title="Rotate and flip the folio">Rotate / Flip <span class="badge" id="rot-badge" hidden></span> &#9662;</button>
+          <div class="pop" id="rot-pop" hidden>
+            <div class="pop-title">Rotate / Flip</div>
+            <div class="pop-row">
+              <button type="button" id="flip-h" title="Horizontal mirror">Flip H</button>
+              <button type="button" id="flip-v" title="Vertical flip">Flip V</button>
+            </div>
+            <div class="pop-row">
+              <button type="button" id="rot-ccw" title="Rotate 90&#176; counter-clockwise">&#8634; 90&#176;</button>
+              <button type="button" id="rot-cw" title="Rotate 90&#176; clockwise">&#8635; 90&#176;</button>
+              <button type="button" id="rot-180" title="Rotate 180&#176;">180&#176;</button>
+            </div>
+            <label class="pop-slider" title="Free-angle rotation">
+              <span>Angle</span>
+              <input type="range" id="rot-dial" min="0" max="360" step="0.5" value="0" />
+              <span id="rot-read" class="readout">0&#176;</span>
+            </label>
+            <div class="pop-row end"><button type="button" id="rot-reset" title="No rotation, no flip">Reset</button></div>
+          </div>
+        </span>
+        <span class="pop-wrap">
+          <button type="button" id="fx-btn" class="pop-btn" aria-haspopup="true" aria-expanded="false" title="Contrast, brightness, levels and invert for faded ink">Image / Levels <span class="badge dot" id="fx-badge" hidden></span> &#9662;</button>
+          <div class="pop" id="fx-pop" hidden>
+            <div class="pop-title">Image / Levels</div>
+            <label class="pop-slider"><span>Contrast</span><input type="range" id="fx-contrast" min="50" max="250" step="1" value="100" /><span id="fx-contrast-read" class="readout">100%</span></label>
+            <label class="pop-slider"><span>Brightness</span><input type="range" id="fx-brightness" min="50" max="200" step="1" value="100" /><span id="fx-brightness-read" class="readout">100%</span></label>
+            <div class="pop-sub">Levels</div>
+            <label class="pop-slider"><span>Black point</span><input type="range" id="fx-black" min="0" max="80" step="1" value="0" /><span id="fx-black-read" class="readout">0%</span></label>
+            <label class="pop-slider"><span>White point</span><input type="range" id="fx-white" min="20" max="100" step="1" value="100" /><span id="fx-white-read" class="readout">100%</span></label>
+            <label class="pop-slider"><span>Gamma</span><input type="range" id="fx-gamma" min="0.4" max="2.5" step="0.05" value="1" /><span id="fx-gamma-read" class="readout">1.00</span></label>
+            <div class="pop-row end">
+              <button type="button" id="fx-invert" title="Invert for faded ink">Invert</button>
+              <button type="button" id="fx-reset" title="Back to the plain image">Reset</button>
+            </div>
+          </div>
+        </span>
+        <button type="button" id="view-reset" title="Fit, no mirror, flip or rotation">Reset</button>
+        <span class="spacer"></span>
+        <span id="img-state" class="img-state"></span>
+      </div>
+
+      <svg id="fx-defs" width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="fx-levels" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR id="fx-lr" type="table" tableValues="0 1" />
+            <feFuncG id="fx-lg" type="table" tableValues="0 1" />
+            <feFuncB id="fx-lb" type="table" tableValues="0 1" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
+
+      <div class="draw-tools" id="draw-tools" hidden>
+        <button type="button" data-tool="pan" class="tool">Select / Pan</button>
+        <button type="button" data-tool="ink" class="tool">Ink Pen</button>
+        <button type="button" data-tool="highlight" class="tool">Highlighter</button>
+        <button type="button" data-tool="box" class="tool">Region Box</button>
+        <button type="button" data-tool="label" class="tool">Text Label</button>
+        <span class="sep"></span>
+        <span class="swatches" id="swatches"></span>
+        <label class="dial">width <input type="range" id="pen-width" min="1" max="30" step="1" value="4" /></label>
+        <span class="sep"></span>
+        <button type="button" id="draw-undo">Undo</button>
+        <button type="button" id="draw-visible">Hide Layer</button>
+        <button type="button" id="draw-clear">Clear</button>
+        <span class="spacer"></span>
+        <span id="draw-state" class="img-state"></span>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage-msg" id="stage-msg">Pick a folio from the browser.</div>
+        <div class="sheet" id="sheet" hidden>
+          <img id="vellum" alt="" draggable="false" />
+          <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="col-split" id="split-trans" data-col="trans" role="separator" aria-orientation="vertical" aria-label="Resize the transcription pane" title="Drag to resize the transcription · double-click to reset" tabindex="0"></div>
+
+    <aside class="trans" id="trans">
+      <div class="pane-head">
+        <span id="trans-title">EVA transcription</span>
+        <span class="script-toggle" id="script-toggle" role="group" title="How the transcription is written">
+          <button type="button" data-script="glyphs" title="Voynich script (VoynichEVA font)">Glyphs</button>
+          <button type="button" data-script="eva" class="is-on" title="EVA transliteration (ASCII)">EVA</button>
+          <button type="button" data-script="inter" title="Voynich glyph over its EVA transliteration, word by word">Interlinear</button>
+        </span>
+        <button type="button" id="folio-note" title="Note paper for this folio">Folio note</button>
+      </div>
+      <div class="trans-body" id="trans-body"></div>
+    </aside>
+
+    <div class="col-split" id="split-note" data-col="note" role="separator" aria-orientation="vertical" aria-label="Resize the note paper" title="Drag to resize the note paper · double-click to reset" tabindex="0"></div>
+
+    <aside class="note" id="note" hidden>
+      <div class="pane-head paper-strip">
+        <span class="kind" id="note-kind">note paper</span>
+        <span class="name" id="note-title"></span>
+        <button type="button" id="note-close" title="close the paper. the note stays.">&#10005;</button>
+      </div>
+      <div class="note-body" id="note-body"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Yale Beinecke MS 408 images, Yale University Library, public domain. ZL transliteration (IVTFF 2.0, EVA), voynich.nu. The manuscript and the transcription are read only; the notes and drawings are ours.</span>
+    <span id="status" class="status"></span>
+  </footer>
+
+  <div class="modal-back" id="modal-back" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-text" id="modal-text"></div>
+      <input type="text" id="modal-input" spellcheck="true" hidden />
+      <div class="modal-buttons">
+        <button type="button" id="modal-cancel">Cancel</button>
+        <button type="button" id="modal-ok" class="gold">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=4"></script>
+</body>
+</html>
+

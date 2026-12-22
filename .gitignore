@@ -1,0 +1,13 @@
+# EMS Voynich Bench (elle.evb)
+# folio images and thumbnails copied from Yale on open or by Download All Folios
+cache/
+# your notes and vellum drawings (plain markdown + YAML)
+store/
+__pycache__/
+*.py[cod]
+*.log
+*.part
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

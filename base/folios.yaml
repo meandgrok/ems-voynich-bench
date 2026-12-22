@@ -1,0 +1,2135 @@
+# EMS Voynich Bench - folio index, built from the Yale Beinecke MS 408 IIIF v3 manifest
+# by tools/build_base.py. Read-only source data; do not edit by hand.
+source: "https://collections.library.yale.edu/manifests/2002046"
+canvases: 213
+folios:
+  - id: "front-cover"
+    n: 0
+    label: "[Front cover]"
+    section: "binding"
+    width: 2931
+    height: 3865
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/1006074/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006074/full/!300,300/0/default.jpg"
+  - id: "inside-front-cover"
+    n: 1
+    label: "[Inside front cover]"
+    section: "binding"
+    width: 2812
+    height: 3797
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/1006075/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006075/full/!300,300/0/default.jpg"
+  - id: "f1r"
+    n: 2
+    label: "1r"
+    section: "herbal"
+    width: 2972
+    height: 3766
+    foldout: false
+    pages: ["f1r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006076/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006076/full/!300,300/0/default.jpg"
+  - id: "f1v"
+    n: 3
+    label: "1v"
+    section: "herbal"
+    width: 2804
+    height: 3797
+    foldout: false
+    pages: ["f1v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006077/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006077/full/!300,300/0/default.jpg"
+  - id: "f2r"
+    n: 4
+    label: "2r"
+    section: "herbal"
+    width: 2691
+    height: 3770
+    foldout: false
+    pages: ["f2r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006078/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006078/full/!300,300/0/default.jpg"
+  - id: "f2v"
+    n: 5
+    label: "2v"
+    section: "herbal"
+    width: 2771
+    height: 3797
+    foldout: false
+    pages: ["f2v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006079/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006079/full/!300,300/0/default.jpg"
+  - id: "f3r"
+    n: 6
+    label: "3r"
+    section: "herbal"
+    width: 2691
+    height: 3770
+    foldout: false
+    pages: ["f3r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006080/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006080/full/!300,300/0/default.jpg"
+  - id: "f3v"
+    n: 7
+    label: "3v"
+    section: "herbal"
+    width: 2762
+    height: 3797
+    foldout: false
+    pages: ["f3v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006081/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006081/full/!300,300/0/default.jpg"
+  - id: "f4r"
+    n: 8
+    label: "4r"
+    section: "herbal"
+    width: 2682
+    height: 3740
+    foldout: false
+    pages: ["f4r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006082/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006082/full/!300,300/0/default.jpg"
+  - id: "f4v"
+    n: 9
+    label: "4v"
+    section: "herbal"
+    width: 2768
+    height: 3797
+    foldout: false
+    pages: ["f4v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006083/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006083/full/!300,300/0/default.jpg"
+  - id: "f5r"
+    n: 10
+    label: "5r"
+    section: "herbal"
+    width: 2636
+    height: 3723
+    foldout: false
+    pages: ["f5r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006084/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006084/full/!300,300/0/default.jpg"
+  - id: "f5v"
+    n: 11
+    label: "5v"
+    section: "herbal"
+    width: 2759
+    height: 3797
+    foldout: false
+    pages: ["f5v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006085/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006085/full/!300,300/0/default.jpg"
+  - id: "f6r"
+    n: 12
+    label: "6r"
+    section: "herbal"
+    width: 2662
+    height: 3727
+    foldout: false
+    pages: ["f6r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006086/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006086/full/!300,300/0/default.jpg"
+  - id: "f6v"
+    n: 13
+    label: "6v"
+    section: "herbal"
+    width: 2753
+    height: 3797
+    foldout: false
+    pages: ["f6v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006087/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006087/full/!300,300/0/default.jpg"
+  - id: "f7r"
+    n: 14
+    label: "7r"
+    section: "herbal"
+    width: 2656
+    height: 3721
+    foldout: false
+    pages: ["f7r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006088/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006088/full/!300,300/0/default.jpg"
+  - id: "f7v"
+    n: 15
+    label: "7v"
+    section: "herbal"
+    width: 2806
+    height: 3797
+    foldout: false
+    pages: ["f7v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006089/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006089/full/!300,300/0/default.jpg"
+  - id: "f8r"
+    n: 16
+    label: "8r"
+    section: "herbal"
+    width: 2660
+    height: 3719
+    foldout: false
+    pages: ["f8r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006090/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006090/full/!300,300/0/default.jpg"
+  - id: "f8v"
+    n: 17
+    label: "8v"
+    section: "herbal"
+    width: 2791
+    height: 3797
+    foldout: false
+    pages: ["f8v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006091/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006091/full/!300,300/0/default.jpg"
+  - id: "f9r"
+    n: 18
+    label: "9r"
+    section: "herbal"
+    width: 2691
+    height: 3737
+    foldout: false
+    pages: ["f9r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006092/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006092/full/!300,300/0/default.jpg"
+  - id: "f9v"
+    n: 19
+    label: "9v"
+    section: "herbal"
+    width: 2812
+    height: 3797
+    foldout: false
+    pages: ["f9v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006093/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006093/full/!300,300/0/default.jpg"
+  - id: "f10r"
+    n: 20
+    label: "10r"
+    section: "herbal"
+    width: 2691
+    height: 3739
+    foldout: false
+    pages: ["f10r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006094/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006094/full/!300,300/0/default.jpg"
+  - id: "f10v"
+    n: 21
+    label: "10v"
+    section: "herbal"
+    width: 2839
+    height: 3797
+    foldout: false
+    pages: ["f10v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006095/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006095/full/!300,300/0/default.jpg"
+  - id: "f11r"
+    n: 22
+    label: "11r"
+    section: "herbal"
+    width: 2672
+    height: 3744
+    foldout: false
+    pages: ["f11r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006096/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006096/full/!300,300/0/default.jpg"
+  - id: "f11v"
+    n: 23
+    label: "11v"
+    section: "herbal"
+    width: 2825
+    height: 3775
+    foldout: false
+    pages: ["f11v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006097/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006097/full/!300,300/0/default.jpg"
+  - id: "f13r"
+    n: 24
+    label: "13r"
+    section: "herbal"
+    width: 2601
+    height: 3723
+    foldout: false
+    pages: ["f13r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006098/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006098/full/!300,300/0/default.jpg"
+  - id: "f13v"
+    n: 25
+    label: "13v"
+    section: "herbal"
+    width: 2812
+    height: 3770
+    foldout: false
+    pages: ["f13v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006099/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006099/full/!300,300/0/default.jpg"
+  - id: "f14r"
+    n: 26
+    label: "14r"
+    section: "herbal"
+    width: 2662
+    height: 3739
+    foldout: false
+    pages: ["f14r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006100/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006100/full/!300,300/0/default.jpg"
+  - id: "f14v"
+    n: 27
+    label: "14v"
+    section: "herbal"
+    width: 2812
+    height: 3772
+    foldout: false
+    pages: ["f14v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006101/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006101/full/!300,300/0/default.jpg"
+  - id: "f15r"
+    n: 28
+    label: "15r"
+    section: "herbal"
+    width: 2648
+    height: 3729
+    foldout: false
+    pages: ["f15r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006102/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006102/full/!300,300/0/default.jpg"
+  - id: "f15v"
+    n: 29
+    label: "15v"
+    section: "herbal"
+    width: 2835
+    height: 3776
+    foldout: false
+    pages: ["f15v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006103/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006103/full/!300,300/0/default.jpg"
+  - id: "f16r"
+    n: 30
+    label: "16r"
+    section: "herbal"
+    width: 2658
+    height: 3758
+    foldout: false
+    pages: ["f16r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006104/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006104/full/!300,300/0/default.jpg"
+  - id: "f16v"
+    n: 31
+    label: "16v"
+    section: "herbal"
+    width: 2840
+    height: 3793
+    foldout: false
+    pages: ["f16v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006105/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006105/full/!300,300/0/default.jpg"
+  - id: "f17r"
+    n: 32
+    label: "17r"
+    section: "herbal"
+    width: 2649
+    height: 3743
+    foldout: false
+    pages: ["f17r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006106/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006106/full/!300,300/0/default.jpg"
+  - id: "f17v"
+    n: 33
+    label: "17v"
+    section: "herbal"
+    width: 2843
+    height: 3775
+    foldout: false
+    pages: ["f17v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006107/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006107/full/!300,300/0/default.jpg"
+  - id: "f18r"
+    n: 34
+    label: "18r"
+    section: "herbal"
+    width: 2649
+    height: 3743
+    foldout: false
+    pages: ["f18r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006108/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006108/full/!300,300/0/default.jpg"
+  - id: "f18v"
+    n: 35
+    label: "18v"
+    section: "herbal"
+    width: 2846
+    height: 3781
+    foldout: false
+    pages: ["f18v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006109/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006109/full/!300,300/0/default.jpg"
+  - id: "f19r"
+    n: 36
+    label: "19r"
+    section: "herbal"
+    width: 2649
+    height: 3743
+    foldout: false
+    pages: ["f19r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006110/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006110/full/!300,300/0/default.jpg"
+  - id: "f19v"
+    n: 37
+    label: "19v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f19v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006111/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006111/full/!300,300/0/default.jpg"
+  - id: "f20r"
+    n: 38
+    label: "20r"
+    section: "herbal"
+    width: 2649
+    height: 3743
+    foldout: false
+    pages: ["f20r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006112/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006112/full/!300,300/0/default.jpg"
+  - id: "f20v"
+    n: 39
+    label: "20v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f20v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006113/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006113/full/!300,300/0/default.jpg"
+  - id: "f21r"
+    n: 40
+    label: "21r"
+    section: "herbal"
+    width: 2649
+    height: 3743
+    foldout: false
+    pages: ["f21r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006114/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006114/full/!300,300/0/default.jpg"
+  - id: "f21v"
+    n: 41
+    label: "21v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f21v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006115/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006115/full/!300,300/0/default.jpg"
+  - id: "f22r"
+    n: 42
+    label: "22r"
+    section: "herbal"
+    width: 2649
+    height: 3743
+    foldout: false
+    pages: ["f22r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006116/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006116/full/!300,300/0/default.jpg"
+  - id: "f22v"
+    n: 43
+    label: "22v"
+    section: "herbal"
+    width: 2849
+    height: 3795
+    foldout: false
+    pages: ["f22v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006117/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006117/full/!300,300/0/default.jpg"
+  - id: "f23r"
+    n: 44
+    label: "23r"
+    section: "herbal"
+    width: 2650
+    height: 3705
+    foldout: false
+    pages: ["f23r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006118/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006118/full/!300,300/0/default.jpg"
+  - id: "f23v"
+    n: 45
+    label: "23v"
+    section: "herbal"
+    width: 2849
+    height: 3780
+    foldout: false
+    pages: ["f23v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006119/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006119/full/!300,300/0/default.jpg"
+  - id: "f24r"
+    n: 46
+    label: "24r"
+    section: "herbal"
+    width: 2688
+    height: 3719
+    foldout: false
+    pages: ["f24r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006120/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006120/full/!300,300/0/default.jpg"
+  - id: "f24v"
+    n: 47
+    label: "24v"
+    section: "herbal"
+    width: 2864
+    height: 3771
+    foldout: false
+    pages: ["f24v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006121/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006121/full/!300,300/0/default.jpg"
+  - id: "f25r"
+    n: 48
+    label: "25r"
+    section: "herbal"
+    width: 2709
+    height: 3743
+    foldout: false
+    pages: ["f25r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006122/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006122/full/!300,300/0/default.jpg"
+  - id: "f25v"
+    n: 49
+    label: "25v"
+    section: "herbal"
+    width: 2863
+    height: 3769
+    foldout: false
+    pages: ["f25v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006123/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006123/full/!300,300/0/default.jpg"
+  - id: "f26r"
+    n: 50
+    label: "26r"
+    section: "herbal"
+    width: 2727
+    height: 3743
+    foldout: false
+    pages: ["f26r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006124/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006124/full/!300,300/0/default.jpg"
+  - id: "f26v"
+    n: 51
+    label: "26v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f26v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006125/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006125/full/!300,300/0/default.jpg"
+  - id: "f27r"
+    n: 52
+    label: "27r"
+    section: "herbal"
+    width: 2708
+    height: 3743
+    foldout: false
+    pages: ["f27r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006126/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006126/full/!300,300/0/default.jpg"
+  - id: "f27v"
+    n: 53
+    label: "27v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f27v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006127/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006127/full/!300,300/0/default.jpg"
+  - id: "f28r"
+    n: 54
+    label: "28r"
+    section: "herbal"
+    width: 2727
+    height: 3743
+    foldout: false
+    pages: ["f28r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006128/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006128/full/!300,300/0/default.jpg"
+  - id: "f28v"
+    n: 55
+    label: "28v"
+    section: "herbal"
+    width: 2885
+    height: 3780
+    foldout: false
+    pages: ["f28v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006129/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006129/full/!300,300/0/default.jpg"
+  - id: "f29r"
+    n: 56
+    label: "29r"
+    section: "herbal"
+    width: 2718
+    height: 3743
+    foldout: false
+    pages: ["f29r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006130/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006130/full/!300,300/0/default.jpg"
+  - id: "f29v"
+    n: 57
+    label: "29v"
+    section: "herbal"
+    width: 2876
+    height: 3777
+    foldout: false
+    pages: ["f29v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006131/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006131/full/!300,300/0/default.jpg"
+  - id: "f30r"
+    n: 58
+    label: "30r"
+    section: "herbal"
+    width: 2742
+    height: 3743
+    foldout: false
+    pages: ["f30r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006132/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006132/full/!300,300/0/default.jpg"
+  - id: "f30v"
+    n: 59
+    label: "30v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f30v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006133/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006133/full/!300,300/0/default.jpg"
+  - id: "f31r"
+    n: 60
+    label: "31r"
+    section: "herbal"
+    width: 2717
+    height: 3743
+    foldout: false
+    pages: ["f31r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006134/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006134/full/!300,300/0/default.jpg"
+  - id: "f31v"
+    n: 61
+    label: "31v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f31v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006135/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006135/full/!300,300/0/default.jpg"
+  - id: "f32r"
+    n: 62
+    label: "32r"
+    section: "herbal"
+    width: 2734
+    height: 3731
+    foldout: false
+    pages: ["f32r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006136/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006136/full/!300,300/0/default.jpg"
+  - id: "f32v"
+    n: 63
+    label: "32v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f32v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006137/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006137/full/!300,300/0/default.jpg"
+  - id: "f33r"
+    n: 64
+    label: "33r"
+    section: "herbal"
+    width: 2766
+    height: 3743
+    foldout: false
+    pages: ["f33r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006138/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006138/full/!300,300/0/default.jpg"
+  - id: "f33v"
+    n: 65
+    label: "33v"
+    section: "herbal"
+    width: 2871
+    height: 3769
+    foldout: false
+    pages: ["f33v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006139/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006139/full/!300,300/0/default.jpg"
+  - id: "f34r"
+    n: 66
+    label: "34r"
+    section: "herbal"
+    width: 2777
+    height: 3743
+    foldout: false
+    pages: ["f34r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006140/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006140/full/!300,300/0/default.jpg"
+  - id: "f34v"
+    n: 67
+    label: "34v"
+    section: "herbal"
+    width: 2881
+    height: 3787
+    foldout: false
+    pages: ["f34v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006141/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006141/full/!300,300/0/default.jpg"
+  - id: "f35r"
+    n: 68
+    label: "35r"
+    section: "herbal"
+    width: 2793
+    height: 3743
+    foldout: false
+    pages: ["f35r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006142/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006142/full/!300,300/0/default.jpg"
+  - id: "f35v"
+    n: 69
+    label: "35v"
+    section: "herbal"
+    width: 2853
+    height: 3769
+    foldout: false
+    pages: ["f35v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006143/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006143/full/!300,300/0/default.jpg"
+  - id: "f36r"
+    n: 70
+    label: "36r"
+    section: "herbal"
+    width: 2793
+    height: 3743
+    foldout: false
+    pages: ["f36r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006144/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006144/full/!300,300/0/default.jpg"
+  - id: "f36v"
+    n: 71
+    label: "36v"
+    section: "herbal"
+    width: 2849
+    height: 3769
+    foldout: false
+    pages: ["f36v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006145/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006145/full/!300,300/0/default.jpg"
+  - id: "f37r"
+    n: 72
+    label: "37r"
+    section: "herbal"
+    width: 2793
+    height: 3743
+    foldout: false
+    pages: ["f37r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006146/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006146/full/!300,300/0/default.jpg"
+  - id: "f37v"
+    n: 73
+    label: "37v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f37v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006147/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006147/full/!300,300/0/default.jpg"
+  - id: "f38r"
+    n: 74
+    label: "38r"
+    section: "herbal"
+    width: 2793
+    height: 3743
+    foldout: false
+    pages: ["f38r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006148/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006148/full/!300,300/0/default.jpg"
+  - id: "f38v"
+    n: 75
+    label: "38v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f38v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006149/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006149/full/!300,300/0/default.jpg"
+  - id: "f39r"
+    n: 76
+    label: "39r"
+    section: "herbal"
+    width: 2793
+    height: 3743
+    foldout: false
+    pages: ["f39r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006150/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006150/full/!300,300/0/default.jpg"
+  - id: "f39v"
+    n: 77
+    label: "39v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f39v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006151/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006151/full/!300,300/0/default.jpg"
+  - id: "f40r"
+    n: 78
+    label: "40r"
+    section: "herbal"
+    width: 2793
+    height: 3734
+    foldout: false
+    pages: ["f40r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006152/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006152/full/!300,300/0/default.jpg"
+  - id: "f40v"
+    n: 79
+    label: "40v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f40v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006153/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006153/full/!300,300/0/default.jpg"
+  - id: "f41r"
+    n: 80
+    label: "41r"
+    section: "herbal"
+    width: 2840
+    height: 3743
+    foldout: false
+    pages: ["f41r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006154/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006154/full/!300,300/0/default.jpg"
+  - id: "f41v"
+    n: 81
+    label: "41v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f41v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006155/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006155/full/!300,300/0/default.jpg"
+  - id: "f42r"
+    n: 82
+    label: "42r"
+    section: "herbal"
+    width: 2843
+    height: 3743
+    foldout: false
+    pages: ["f42r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006156/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006156/full/!300,300/0/default.jpg"
+  - id: "f42v"
+    n: 83
+    label: "42v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f42v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006157/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006157/full/!300,300/0/default.jpg"
+  - id: "f43r"
+    n: 84
+    label: "43r"
+    section: "herbal"
+    width: 2837
+    height: 3751
+    foldout: false
+    pages: ["f43r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006158/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006158/full/!300,300/0/default.jpg"
+  - id: "f43v"
+    n: 85
+    label: "43v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f43v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006159/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006159/full/!300,300/0/default.jpg"
+  - id: "f44r"
+    n: 86
+    label: "44r"
+    section: "herbal"
+    width: 2799
+    height: 3728
+    foldout: false
+    pages: ["f44r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006160/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006160/full/!300,300/0/default.jpg"
+  - id: "f44v"
+    n: 87
+    label: "44v"
+    section: "herbal"
+    width: 2882
+    height: 3769
+    foldout: false
+    pages: ["f44v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006161/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006161/full/!300,300/0/default.jpg"
+  - id: "f45r"
+    n: 88
+    label: "45r"
+    section: "herbal"
+    width: 2823
+    height: 3706
+    foldout: false
+    pages: ["f45r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006162/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006162/full/!300,300/0/default.jpg"
+  - id: "f45v"
+    n: 89
+    label: "45v"
+    section: "herbal"
+    width: 2900
+    height: 3769
+    foldout: false
+    pages: ["f45v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006163/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006163/full/!300,300/0/default.jpg"
+  - id: "f46r"
+    n: 90
+    label: "46r"
+    section: "herbal"
+    width: 2865
+    height: 3719
+    foldout: false
+    pages: ["f46r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006164/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006164/full/!300,300/0/default.jpg"
+  - id: "f46v"
+    n: 91
+    label: "46v"
+    section: "herbal"
+    width: 2938
+    height: 3769
+    foldout: false
+    pages: ["f46v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006165/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006165/full/!300,300/0/default.jpg"
+  - id: "f47r"
+    n: 92
+    label: "47r"
+    section: "herbal"
+    width: 2826
+    height: 3716
+    foldout: false
+    pages: ["f47r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006166/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006166/full/!300,300/0/default.jpg"
+  - id: "f47v"
+    n: 93
+    label: "47v"
+    section: "herbal"
+    width: 2932
+    height: 3769
+    foldout: false
+    pages: ["f47v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006167/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006167/full/!300,300/0/default.jpg"
+  - id: "f48r"
+    n: 94
+    label: "48r"
+    section: "herbal"
+    width: 2859
+    height: 3719
+    foldout: false
+    pages: ["f48r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006168/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006168/full/!300,300/0/default.jpg"
+  - id: "f48v"
+    n: 95
+    label: "48v"
+    section: "herbal"
+    width: 2950
+    height: 3769
+    foldout: false
+    pages: ["f48v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006169/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006169/full/!300,300/0/default.jpg"
+  - id: "f49r"
+    n: 96
+    label: "49r"
+    section: "herbal"
+    width: 2837
+    height: 3762
+    foldout: false
+    pages: ["f49r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006170/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006170/full/!300,300/0/default.jpg"
+  - id: "f49v"
+    n: 97
+    label: "49v"
+    section: "herbal"
+    width: 2935
+    height: 3769
+    foldout: false
+    pages: ["f49v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006171/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006171/full/!300,300/0/default.jpg"
+  - id: "f50r"
+    n: 98
+    label: "50r"
+    section: "herbal"
+    width: 2840
+    height: 3751
+    foldout: false
+    pages: ["f50r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006172/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006172/full/!300,300/0/default.jpg"
+  - id: "f50v"
+    n: 99
+    label: "50v"
+    section: "herbal"
+    width: 2942
+    height: 3769
+    foldout: false
+    pages: ["f50v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006173/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006173/full/!300,300/0/default.jpg"
+  - id: "f51r"
+    n: 100
+    label: "51r"
+    section: "herbal"
+    width: 2835
+    height: 3764
+    foldout: false
+    pages: ["f51r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006174/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006174/full/!300,300/0/default.jpg"
+  - id: "f51v"
+    n: 101
+    label: "51v"
+    section: "herbal"
+    width: 2927
+    height: 3769
+    foldout: false
+    pages: ["f51v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006175/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006175/full/!300,300/0/default.jpg"
+  - id: "f52r"
+    n: 102
+    label: "52r"
+    section: "herbal"
+    width: 2826
+    height: 3757
+    foldout: false
+    pages: ["f52r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006176/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006176/full/!300,300/0/default.jpg"
+  - id: "f52v"
+    n: 103
+    label: "52v"
+    section: "herbal"
+    width: 2935
+    height: 3769
+    foldout: false
+    pages: ["f52v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006177/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006177/full/!300,300/0/default.jpg"
+  - id: "f53r"
+    n: 104
+    label: "53r"
+    section: "herbal"
+    width: 2793
+    height: 3707
+    foldout: false
+    pages: ["f53r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006178/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006178/full/!300,300/0/default.jpg"
+  - id: "f53v"
+    n: 105
+    label: "53v"
+    section: "herbal"
+    width: 2940
+    height: 3769
+    foldout: false
+    pages: ["f53v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006179/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006179/full/!300,300/0/default.jpg"
+  - id: "f54r"
+    n: 106
+    label: "54r"
+    section: "herbal"
+    width: 2793
+    height: 3718
+    foldout: false
+    pages: ["f54r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006180/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006180/full/!300,300/0/default.jpg"
+  - id: "f54v"
+    n: 107
+    label: "54v"
+    section: "herbal"
+    width: 2999
+    height: 3769
+    foldout: false
+    pages: ["f54v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006181/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006181/full/!300,300/0/default.jpg"
+  - id: "f55r"
+    n: 108
+    label: "55r"
+    section: "herbal"
+    width: 2793
+    height: 3738
+    foldout: false
+    pages: ["f55r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006182/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006182/full/!300,300/0/default.jpg"
+  - id: "f55v"
+    n: 109
+    label: "55v"
+    section: "herbal"
+    width: 2979
+    height: 3769
+    foldout: false
+    pages: ["f55v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006183/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006183/full/!300,300/0/default.jpg"
+  - id: "f56r"
+    n: 110
+    label: "56r"
+    section: "herbal"
+    width: 2793
+    height: 3707
+    foldout: false
+    pages: ["f56r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006184/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006184/full/!300,300/0/default.jpg"
+  - id: "f56v"
+    n: 111
+    label: "56v"
+    section: "herbal"
+    width: 2979
+    height: 3769
+    foldout: false
+    pages: ["f56v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006185/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006185/full/!300,300/0/default.jpg"
+  - id: "f57r"
+    n: 112
+    label: "57r"
+    section: "herbal"
+    width: 2823
+    height: 3733
+    foldout: false
+    pages: ["f57r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006186/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006186/full/!300,300/0/default.jpg"
+  - id: "f57v"
+    n: 113
+    label: "57v"
+    section: "cosmo"
+    width: 3028
+    height: 3769
+    foldout: false
+    pages: ["f57v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006187/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006187/full/!300,300/0/default.jpg"
+  - id: "f58r"
+    n: 114
+    label: "58r"
+    section: "recipes"
+    width: 2793
+    height: 3749
+    foldout: false
+    pages: ["f58r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006188/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006188/full/!300,300/0/default.jpg"
+  - id: "f58v"
+    n: 115
+    label: "58v"
+    section: "recipes"
+    width: 2986
+    height: 3769
+    foldout: false
+    pages: ["f58v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006189/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006189/full/!300,300/0/default.jpg"
+  - id: "f65r"
+    n: 116
+    label: "65r"
+    section: "herbal"
+    width: 2793
+    height: 3707
+    foldout: false
+    pages: ["f65r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006190/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006190/full/!300,300/0/default.jpg"
+  - id: "f65v"
+    n: 117
+    label: "65v"
+    section: "herbal"
+    width: 3010
+    height: 3769
+    foldout: false
+    pages: ["f65v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006191/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006191/full/!300,300/0/default.jpg"
+  - id: "f66r"
+    n: 118
+    label: "66r"
+    section: "herbal"
+    width: 2793
+    height: 3707
+    foldout: false
+    pages: ["f66r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006192/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006192/full/!300,300/0/default.jpg"
+  - id: "f66v"
+    n: 119
+    label: "66v"
+    section: "herbal"
+    width: 2997
+    height: 3769
+    foldout: false
+    pages: ["f66v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006193/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006193/full/!300,300/0/default.jpg"
+  - id: "f67r"
+    n: 120
+    label: "67r"
+    section: "astro"
+    width: 4972
+    height: 3738
+    foldout: false
+    pages: ["f67r1", "f67r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006194/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006194/full/!300,300/0/default.jpg"
+  - id: "f67v"
+    n: 121
+    label: "67v"
+    section: "cosmo"
+    width: 5059
+    height: 3753
+    foldout: false
+    pages: ["f67v2", "f67v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006195/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006195/full/!300,300/0/default.jpg"
+  - id: "f68r"
+    n: 122
+    label: "68r"
+    section: "astro"
+    width: 7993
+    height: 3828
+    foldout: false
+    pages: ["f68r1", "f68r2", "f68r3"]
+    image: "https://collections.library.yale.edu/iiif/2/1006196/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006196/full/!300,300/0/default.jpg"
+  - id: "f68v"
+    n: 123
+    label: "68v"
+    section: "cosmo"
+    width: 8135
+    height: 3843
+    foldout: false
+    pages: ["f68v3", "f68v2", "f68v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006197/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006197/full/!300,300/0/default.jpg"
+  - id: "f69r"
+    n: 124
+    label: "69r"
+    section: "cosmo"
+    width: 2793
+    height: 3763
+    foldout: false
+    pages: ["f69r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006198/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006198/full/!300,300/0/default.jpg"
+  - id: "f69v-and-70r"
+    n: 125
+    label: "69v and 70r"
+    section: "cosmo"
+    width: 8886
+    height: 3876
+    foldout: true
+    pages: ["f69v", "f70r1", "f70r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006199/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006199/full/!300,300/0/default.jpg"
+  - id: "f70v-part"
+    n: 126
+    label: "70v (part)"
+    section: "astro"
+    width: 3945
+    height: 3772
+    foldout: true
+    pages: ["f70v2", "f70v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006200/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006200/full/!300,300/0/default.jpg"
+  - id: "f70v-part-2"
+    n: 127
+    label: "70v (part)"
+    section: "astro"
+    width: 2979
+    height: 3700
+    foldout: true
+    pages: ["f70v2", "f70v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006201/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006201/full/!300,300/0/default.jpg"
+  - id: "f71r"
+    n: 128
+    label: "71r"
+    section: "astro"
+    width: 2793
+    height: 3762
+    foldout: false
+    pages: ["f71r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006202/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006202/full/!300,300/0/default.jpg"
+  - id: "f71v-and-72r"
+    n: 129
+    label: "71v and 72r"
+    section: "astro"
+    width: 8865
+    height: 3018
+    foldout: true
+    pages: ["f71v", "f72r1", "f72r2", "f72r3"]
+    image: "https://collections.library.yale.edu/iiif/2/1006203/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006203/full/!300,300/0/default.jpg"
+  - id: "f72v-part"
+    n: 130
+    label: "72v (part)"
+    section: "astro"
+    width: 5976
+    height: 3794
+    foldout: true
+    pages: ["f72v3", "f72v2", "f72v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006204/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006204/full/!300,300/0/default.jpg"
+  - id: "f72v-part-2"
+    n: 131
+    label: "72v (part)"
+    section: "astro"
+    width: 2979
+    height: 3712
+    foldout: true
+    pages: ["f72v3", "f72v2", "f72v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006205/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006205/full/!300,300/0/default.jpg"
+  - id: "f73r"
+    n: 132
+    label: "73r"
+    section: "astro"
+    width: 2834
+    height: 3761
+    foldout: false
+    pages: ["f73r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006206/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006206/full/!300,300/0/default.jpg"
+  - id: "f73v"
+    n: 133
+    label: "73v"
+    section: "astro"
+    width: 2979
+    height: 3724
+    foldout: false
+    pages: ["f73v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006207/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006207/full/!300,300/0/default.jpg"
+  - id: "f75r"
+    n: 134
+    label: "75r"
+    section: "bio"
+    width: 2852
+    height: 3759
+    foldout: false
+    pages: ["f75r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006208/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006208/full/!300,300/0/default.jpg"
+  - id: "f75v"
+    n: 135
+    label: "75v"
+    section: "bio"
+    width: 2868
+    height: 3735
+    foldout: false
+    pages: ["f75v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006209/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006209/full/!300,300/0/default.jpg"
+  - id: "f76r"
+    n: 136
+    label: "76r"
+    section: "bio"
+    width: 2793
+    height: 3769
+    foldout: false
+    pages: ["f76r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006210/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006210/full/!300,300/0/default.jpg"
+  - id: "f76v"
+    n: 137
+    label: "76v"
+    section: "bio"
+    width: 2823
+    height: 3712
+    foldout: false
+    pages: ["f76v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006211/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006211/full/!300,300/0/default.jpg"
+  - id: "f77r"
+    n: 138
+    label: "77r"
+    section: "bio"
+    width: 2793
+    height: 3752
+    foldout: false
+    pages: ["f77r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006212/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006212/full/!300,300/0/default.jpg"
+  - id: "f77v"
+    n: 139
+    label: "77v"
+    section: "bio"
+    width: 2861
+    height: 3697
+    foldout: false
+    pages: ["f77v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006213/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006213/full/!300,300/0/default.jpg"
+  - id: "f78r"
+    n: 140
+    label: "78r"
+    section: "bio"
+    width: 2793
+    height: 3761
+    foldout: false
+    pages: ["f78r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006214/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006214/full/!300,300/0/default.jpg"
+  - id: "f78v"
+    n: 141
+    label: "78v"
+    section: "bio"
+    width: 2841
+    height: 3706
+    foldout: false
+    pages: ["f78v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006215/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006215/full/!300,300/0/default.jpg"
+  - id: "f79r"
+    n: 142
+    label: "79r"
+    section: "bio"
+    width: 2784
+    height: 3755
+    foldout: false
+    pages: ["f79r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006216/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006216/full/!300,300/0/default.jpg"
+  - id: "f79v"
+    n: 143
+    label: "79v"
+    section: "bio"
+    width: 2811
+    height: 3714
+    foldout: false
+    pages: ["f79v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006217/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006217/full/!300,300/0/default.jpg"
+  - id: "f80r"
+    n: 144
+    label: "80r"
+    section: "bio"
+    width: 2793
+    height: 3733
+    foldout: false
+    pages: ["f80r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006218/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006218/full/!300,300/0/default.jpg"
+  - id: "f80v"
+    n: 145
+    label: "80v"
+    section: "bio"
+    width: 2837
+    height: 3712
+    foldout: false
+    pages: ["f80v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006219/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006219/full/!300,300/0/default.jpg"
+  - id: "f81r"
+    n: 146
+    label: "81r"
+    section: "bio"
+    width: 2776
+    height: 3737
+    foldout: false
+    pages: ["f81r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006220/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006220/full/!300,300/0/default.jpg"
+  - id: "f81v"
+    n: 147
+    label: "81v"
+    section: "bio"
+    width: 2835
+    height: 3705
+    foldout: false
+    pages: ["f81v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006221/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006221/full/!300,300/0/default.jpg"
+  - id: "f82r"
+    n: 148
+    label: "82r"
+    section: "bio"
+    width: 2753
+    height: 3745
+    foldout: false
+    pages: ["f82r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006222/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006222/full/!300,300/0/default.jpg"
+  - id: "f82v"
+    n: 149
+    label: "82v"
+    section: "bio"
+    width: 2821
+    height: 3709
+    foldout: false
+    pages: ["f82v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006223/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006223/full/!300,300/0/default.jpg"
+  - id: "f83r"
+    n: 150
+    label: "83r"
+    section: "bio"
+    width: 2753
+    height: 3745
+    foldout: false
+    pages: ["f83r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006224/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006224/full/!300,300/0/default.jpg"
+  - id: "f83v"
+    n: 151
+    label: "83v"
+    section: "bio"
+    width: 2858
+    height: 3693
+    foldout: false
+    pages: ["f83v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006225/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006225/full/!300,300/0/default.jpg"
+  - id: "f84r"
+    n: 152
+    label: "84r"
+    section: "bio"
+    width: 2753
+    height: 3745
+    foldout: false
+    pages: ["f84r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006226/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006226/full/!300,300/0/default.jpg"
+  - id: "f84v"
+    n: 153
+    label: "84v"
+    section: "bio"
+    width: 2838
+    height: 3697
+    foldout: false
+    pages: ["f84v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006227/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006227/full/!300,300/0/default.jpg"
+  - id: "f85r-part-part-of-85-86-foldout"
+    n: 154
+    label: "85r (part) (part of 85-86 foldout)"
+    section: "cosmo"
+    width: 2775
+    height: 3745
+    foldout: true
+    pages: ["f85r1", "f85r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006228/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006228/full/!300,300/0/default.jpg"
+  - id: "f85r-part-86v-part-part-of-85-86-foldout"
+    n: 155
+    label: "85r (part) 86v (part) (part of 85-86 foldout)"
+    section: "cosmo"
+    width: 7754
+    height: 3890
+    foldout: true
+    pages: ["f85r1", "f85r2", "f86v4", "f86v6", "f86v5", "f86v3"]
+    image: "https://collections.library.yale.edu/iiif/2/1006229/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006229/full/!300,300/0/default.jpg"
+  - id: "f86v-part-part-of-85-86-foldout"
+    n: 156
+    label: "86v (part) (part of 85-86 foldout)"
+    section: "cosmo"
+    width: 4897
+    height: 3788
+    foldout: true
+    pages: ["f86v4", "f86v6", "f86v5", "f86v3"]
+    image: "https://collections.library.yale.edu/iiif/2/1006230/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006230/full/!300,300/0/default.jpg"
+  - id: "f85v-and-86r-foldout"
+    n: 157
+    label: "85v and 86r (foldout)"
+    section: "cosmo"
+    width: 7925
+    height: 7268
+    foldout: true
+    pages: ["fRos"]
+    image: "https://collections.library.yale.edu/iiif/2/1006231/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006231/full/!300,300/0/default.jpg"
+  - id: "f87r"
+    n: 158
+    label: "87r"
+    section: "herbal"
+    width: 2753
+    height: 3745
+    foldout: false
+    pages: ["f87r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006232/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006232/full/!300,300/0/default.jpg"
+  - id: "f87v"
+    n: 159
+    label: "87v"
+    section: "herbal"
+    width: 2893
+    height: 3697
+    foldout: false
+    pages: ["f87v"]
+    image: "https://collections.library.yale.edu/iiif/2/1043429/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1043429/full/!300,300/0/default.jpg"
+  - id: "f88r"
+    n: 160
+    label: "88r"
+    section: "pharma"
+    width: 2714
+    height: 3735
+    foldout: false
+    pages: ["f88r"]
+    image: "https://collections.library.yale.edu/iiif/2/1037112/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1037112/full/!300,300/0/default.jpg"
+  - id: "f88v-and-89r"
+    n: 161
+    label: "88v and 89r"
+    section: "pharma"
+    width: 9078
+    height: 3777
+    foldout: true
+    pages: ["f88v", "f89r1", "f89r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006233/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006233/full/!300,300/0/default.jpg"
+  - id: "f89v-part"
+    n: 162
+    label: "89v (part)"
+    section: "pharma"
+    width: 4204
+    height: 3809
+    foldout: true
+    pages: ["f89v2", "f89v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006234/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006234/full/!300,300/0/default.jpg"
+  - id: "f89v-part-and-90r"
+    n: 163
+    label: "89v (part) and 90r"
+    section: "pharma"
+    width: 7796
+    height: 3761
+    foldout: true
+    pages: ["f89v2", "f89v1", "f90r1", "f90r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006235/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006235/full/!300,300/0/default.jpg"
+  - id: "f90r"
+    n: 164
+    label: "90r"
+    section: "herbal"
+    width: 2737
+    height: 3752
+    foldout: false
+    pages: ["f90r1", "f90r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006236/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006236/full/!300,300/0/default.jpg"
+  - id: "f90v-part"
+    n: 165
+    label: "90v (part)"
+    section: "herbal"
+    width: 2838
+    height: 3697
+    foldout: true
+    pages: ["f90v2", "f90v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006237/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006237/full/!300,300/0/default.jpg"
+  - id: "f93r"
+    n: 166
+    label: "93r"
+    section: "herbal"
+    width: 2718
+    height: 3758
+    foldout: false
+    pages: ["f93r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006238/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006238/full/!300,300/0/default.jpg"
+  - id: "f93v"
+    n: 167
+    label: "93v"
+    section: "herbal"
+    width: 2838
+    height: 3697
+    foldout: false
+    pages: ["f93v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006239/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006239/full/!300,300/0/default.jpg"
+  - id: "f94r"
+    n: 168
+    label: "94r"
+    section: "herbal"
+    width: 2728
+    height: 3754
+    foldout: false
+    pages: ["f94r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006240/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006240/full/!300,300/0/default.jpg"
+  - id: "f94v-and-95r"
+    n: 169
+    label: "94v and 95r"
+    section: "herbal"
+    width: 7642
+    height: 3801
+    foldout: true
+    pages: ["f94v", "f95r1", "f95r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006241/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006241/full/!300,300/0/default.jpg"
+  - id: "f95v-part"
+    n: 170
+    label: "95v (part)"
+    section: "herbal"
+    width: 2731
+    height: 3750
+    foldout: true
+    pages: ["f95v2", "f95v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006242/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006242/full/!300,300/0/default.jpg"
+  - id: "f95v"
+    n: 171
+    label: "95v"
+    section: "herbal"
+    width: 2838
+    height: 3697
+    foldout: false
+    pages: ["f95v2", "f95v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006243/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006243/full/!300,300/0/default.jpg"
+  - id: "f96r"
+    n: 172
+    label: "96r"
+    section: "herbal"
+    width: 2699
+    height: 3745
+    foldout: false
+    pages: ["f96r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006244/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006244/full/!300,300/0/default.jpg"
+  - id: "f96v"
+    n: 173
+    label: "96v"
+    section: "herbal"
+    width: 2858
+    height: 3697
+    foldout: false
+    pages: ["f96v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006245/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006245/full/!300,300/0/default.jpg"
+  - id: "f99r"
+    n: 174
+    label: "99r"
+    section: "pharma"
+    width: 2702
+    height: 3765
+    foldout: false
+    pages: ["f99r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006246/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006246/full/!300,300/0/default.jpg"
+  - id: "f99v"
+    n: 175
+    label: "99v"
+    section: "pharma"
+    width: 2802
+    height: 3697
+    foldout: false
+    pages: ["f99v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006247/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006247/full/!300,300/0/default.jpg"
+  - id: "f100r"
+    n: 176
+    label: "100r"
+    section: "pharma"
+    width: 2676
+    height: 3756
+    foldout: false
+    pages: ["f100r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006248/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006248/full/!300,300/0/default.jpg"
+  - id: "f100v-and-101r"
+    n: 177
+    label: "100v and 101r"
+    section: "pharma"
+    width: 7486
+    height: 3715
+    foldout: true
+    pages: ["f100v", "f101r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006249/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006249/full/!300,300/0/default.jpg"
+  - id: "f101v-part"
+    n: 178
+    label: "101v (part)"
+    section: "pharma"
+    width: 2698
+    height: 3779
+    foldout: true
+    pages: ["f101v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006250/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006250/full/!300,300/0/default.jpg"
+  - id: "f101v-part-and-102r"
+    n: 179
+    label: "101v (part) and 102r"
+    section: "pharma"
+    width: 8176
+    height: 3864
+    foldout: true
+    pages: ["f101v", "f102r1", "f102r2"]
+    image: "https://collections.library.yale.edu/iiif/2/1006251/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006251/full/!300,300/0/default.jpg"
+  - id: "f102v-part"
+    n: 180
+    label: "102v (part)"
+    section: "pharma"
+    width: 2981
+    height: 3795
+    foldout: true
+    pages: ["f102v2", "f102v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006252/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006252/full/!300,300/0/default.jpg"
+  - id: "f102v-part-2"
+    n: 181
+    label: "102v (part)"
+    section: "pharma"
+    width: 2838
+    height: 3697
+    foldout: true
+    pages: ["f102v2", "f102v1"]
+    image: "https://collections.library.yale.edu/iiif/2/1006253/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006253/full/!300,300/0/default.jpg"
+  - id: "f103r"
+    n: 182
+    label: "103r"
+    section: "recipes"
+    width: 2688
+    height: 3805
+    foldout: false
+    pages: ["f103r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006254/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006254/full/!300,300/0/default.jpg"
+  - id: "f103v"
+    n: 183
+    label: "103v"
+    section: "recipes"
+    width: 2762
+    height: 3697
+    foldout: false
+    pages: ["f103v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006255/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006255/full/!300,300/0/default.jpg"
+  - id: "f104r"
+    n: 184
+    label: "104r"
+    section: "recipes"
+    width: 2677
+    height: 3811
+    foldout: false
+    pages: ["f104r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006256/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006256/full/!300,300/0/default.jpg"
+  - id: "f104v"
+    n: 185
+    label: "104v"
+    section: "recipes"
+    width: 2744
+    height: 3704
+    foldout: false
+    pages: ["f104v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006257/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006257/full/!300,300/0/default.jpg"
+  - id: "f105r"
+    n: 186
+    label: "105r"
+    section: "recipes"
+    width: 2662
+    height: 3771
+    foldout: false
+    pages: ["f105r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006258/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006258/full/!300,300/0/default.jpg"
+  - id: "f105v"
+    n: 187
+    label: "105v"
+    section: "recipes"
+    width: 2663
+    height: 3701
+    foldout: false
+    pages: ["f105v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006259/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006259/full/!300,300/0/default.jpg"
+  - id: "f106r"
+    n: 188
+    label: "106r"
+    section: "recipes"
+    width: 2635
+    height: 3787
+    foldout: false
+    pages: ["f106r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006260/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006260/full/!300,300/0/default.jpg"
+  - id: "f106v"
+    n: 189
+    label: "106v"
+    section: "recipes"
+    width: 2670
+    height: 3697
+    foldout: false
+    pages: ["f106v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006261/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006261/full/!300,300/0/default.jpg"
+  - id: "f107r"
+    n: 190
+    label: "107r"
+    section: "recipes"
+    width: 2641
+    height: 3787
+    foldout: false
+    pages: ["f107r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006262/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006262/full/!300,300/0/default.jpg"
+  - id: "f107v"
+    n: 191
+    label: "107v"
+    section: "recipes"
+    width: 2689
+    height: 3697
+    foldout: false
+    pages: ["f107v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006263/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006263/full/!300,300/0/default.jpg"
+  - id: "f108r"
+    n: 192
+    label: "108r"
+    section: "recipes"
+    width: 2641
+    height: 3787
+    foldout: false
+    pages: ["f108r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006264/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006264/full/!300,300/0/default.jpg"
+  - id: "f108v"
+    n: 193
+    label: "108v"
+    section: "recipes"
+    width: 2649
+    height: 3706
+    foldout: false
+    pages: ["f108v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006265/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006265/full/!300,300/0/default.jpg"
+  - id: "f111r"
+    n: 194
+    label: "111r"
+    section: "recipes"
+    width: 2622
+    height: 3783
+    foldout: false
+    pages: ["f111r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006266/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006266/full/!300,300/0/default.jpg"
+  - id: "f111v"
+    n: 195
+    label: "111v"
+    section: "recipes"
+    width: 2666
+    height: 3697
+    foldout: false
+    pages: ["f111v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006267/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006267/full/!300,300/0/default.jpg"
+  - id: "f112r"
+    n: 196
+    label: "112r"
+    section: "recipes"
+    width: 2602
+    height: 3787
+    foldout: false
+    pages: ["f112r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006268/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006268/full/!300,300/0/default.jpg"
+  - id: "f112v"
+    n: 197
+    label: "112v"
+    section: "recipes"
+    width: 2664
+    height: 3697
+    foldout: false
+    pages: ["f112v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006269/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006269/full/!300,300/0/default.jpg"
+  - id: "f113r"
+    n: 198
+    label: "113r"
+    section: "recipes"
+    width: 2582
+    height: 3787
+    foldout: false
+    pages: ["f113r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006270/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006270/full/!300,300/0/default.jpg"
+  - id: "f113v"
+    n: 199
+    label: "113v"
+    section: "recipes"
+    width: 2666
+    height: 3697
+    foldout: false
+    pages: ["f113v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006271/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006271/full/!300,300/0/default.jpg"
+  - id: "f114r"
+    n: 200
+    label: "114r"
+    section: "recipes"
+    width: 2599
+    height: 3787
+    foldout: false
+    pages: ["f114r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006272/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006272/full/!300,300/0/default.jpg"
+  - id: "f114v"
+    n: 201
+    label: "114v"
+    section: "recipes"
+    width: 2671
+    height: 3697
+    foldout: false
+    pages: ["f114v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006273/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006273/full/!300,300/0/default.jpg"
+  - id: "f115r"
+    n: 202
+    label: "115r"
+    section: "recipes"
+    width: 2584
+    height: 3786
+    foldout: false
+    pages: ["f115r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006274/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006274/full/!300,300/0/default.jpg"
+  - id: "f115v"
+    n: 203
+    label: "115v"
+    section: "recipes"
+    width: 2676
+    height: 3697
+    foldout: false
+    pages: ["f115v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006275/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006275/full/!300,300/0/default.jpg"
+  - id: "f116r"
+    n: 204
+    label: "116r"
+    section: "recipes"
+    width: 2559
+    height: 3787
+    foldout: false
+    pages: ["f116r"]
+    image: "https://collections.library.yale.edu/iiif/2/1006276/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006276/full/!300,300/0/default.jpg"
+  - id: "f116v"
+    n: 205
+    label: "116v"
+    section: "recipes"
+    width: 2686
+    height: 3697
+    foldout: false
+    pages: ["f116v"]
+    image: "https://collections.library.yale.edu/iiif/2/1006277/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006277/full/!300,300/0/default.jpg"
+  - id: "back-flyleaf-recto"
+    n: 206
+    label: "[Back flyleaf recto]"
+    section: "binding"
+    width: 2570
+    height: 3787
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/1037113/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1037113/full/!300,300/0/default.jpg"
+  - id: "back-flyleaf-verso-inside-back-cover"
+    n: 207
+    label: "[Back flyleaf verso-inside back cover]"
+    section: "binding"
+    width: 5342
+    height: 3822
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/1006278/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006278/full/!300,300/0/default.jpg"
+  - id: "head"
+    n: 208
+    label: "[Head]"
+    section: "binding"
+    width: 2829
+    height: 1221
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/11868207/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/11868207/full/!300,300/0/default.jpg"
+  - id: "tail"
+    n: 209
+    label: "[Tail]"
+    section: "binding"
+    width: 2875
+    height: 1237
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/11868208/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/11868208/full/!300,300/0/default.jpg"
+  - id: "fore-edge"
+    n: 210
+    label: "[Fore-edge]"
+    section: "binding"
+    width: 1255
+    height: 3838
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/11868209/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/11868209/full/!300,300/0/default.jpg"
+  - id: "spine"
+    n: 211
+    label: "[Spine]"
+    section: "binding"
+    width: 1030
+    height: 3833
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/11868210/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/11868210/full/!300,300/0/default.jpg"
+  - id: "back-cover"
+    n: 212
+    label: "[Back cover]"
+    section: "binding"
+    width: 2889
+    height: 3861
+    foldout: false
+    pages: []
+    image: "https://collections.library.yale.edu/iiif/2/1006279/full/full/0/default.jpg"
+    thumb: "https://collections.library.yale.edu/iiif/2/1006279/full/!300,300/0/default.jpg"
