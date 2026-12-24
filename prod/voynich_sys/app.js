@@ -1384,8 +1384,53 @@
     const max = Math.max(c.min, Math.min(Math.round(window.innerWidth * c.maxFrac), room));
     return Math.round(Math.max(c.min, Math.min(max, px)));
   }
+  // split-screen widths (around 760 px) with the note paper open: the columns at their minimums plus the
+  // vellum minimum are wider than the window, so the shown columns share the squeeze (never below COL_FLOOR)
+  // and the window gets no horizontal scroll. The chosen widths in colW are left alone.
+  const COL_FLOOR = { browser: 120, trans: 150, note: 160 };
   function colApply() {
-    for (const k of Object.keys(COLS)) work.style.setProperty("--col-" + k, colW[k] + "px");
+    const shown = Object.keys(COLS).filter(colShown);
+    const disp = {};
+    for (const k of shown) disp[k] = colW[k];
+    const room = work.clientWidth - colSplitsWidth();
+    let used = shown.reduce((a, k) => a + disp[k], 0);
+    let over = used + STAGE_MIN - room;
+    // the folio rail (with the search box) gives way last
+    for (const group of [shown.filter((k) => k !== "browser"), shown.filter((k) => k === "browser")]) {
+      for (let i = 0; i < 12 && over > 0; i++) {
+        let slack = 0;
+        for (const k of group) slack += Math.max(0, disp[k] - COL_FLOOR[k]);
+        if (slack <= 0) break;
+        const take = Math.min(over, slack);
+        for (const k of group) {
+          const s = Math.max(0, disp[k] - COL_FLOOR[k]);
+          if (s > 0) disp[k] -= take * s / slack;
+        }
+        used = shown.reduce((a, k) => a + disp[k], 0);
+        over = used + STAGE_MIN - room;
+      }
+    }
+    for (const k of Object.keys(COLS)) work.style.setProperty("--col-" + k, (disp[k] != null ? Math.floor(disp[k]) : colW[k]) + "px");
+    fitSearchPlaceholder();
+  }
+  // narrow folio rail: keep the search placeholder readable instead of cut off mid-word
+  const SEARCH_PH = "folio (f1r) or EVA word (daiin)";
+  const SEARCH_PH_SHORT = "folio or EVA word";
+  function fitSearchPlaceholder() {
+    const inp = $("#search");
+    if (!inp || !inp.clientWidth) return;
+    const cs = getComputedStyle(inp);
+    const ctx = fitSearchPlaceholder.ctx || (fitSearchPlaceholder.ctx = document.createElement("canvas").getContext("2d"));
+    const avail = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    inp.style.fontSize = "";
+    ctx.font = cs.font;
+    if (ctx.measureText(SEARCH_PH).width <= avail) { inp.placeholder = SEARCH_PH; return; }
+    inp.placeholder = SEARCH_PH_SHORT;
+    for (const px of [parseFloat(cs.fontSize), 12, 11, 10]) {
+      inp.style.fontSize = px + "px";
+      ctx.font = cs.font.replace(/\b[\d.]+px/, px + "px");
+      if (ctx.measureText(SEARCH_PH_SHORT).width <= avail) return;
+    }
   }
   // window or layout got smaller: pull the widest columns back in so the vellum keeps its minimum
   function colFitAll() {
@@ -1502,7 +1547,16 @@
     $("#prev-folio").onclick = () => stepFolio(-1);
     $("#next-folio").onclick = () => stepFolio(1);
     $("#search").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 220); });
-    $("#search").addEventListener("keydown", (e) => { if (e.key === "Enter") { const l = visibleFolios(); if (l.length) openFolio(l[0].id); } });
+    $("#search").addEventListener("keydown", async (e) => {
+      if (e.key !== "Enter") return;
+      // the search waits 220 ms after typing; Enter runs it now so the first match is the one that opens
+      clearTimeout(searchTimer);
+      const q = $("#search").value.trim();
+      if (q !== S.query) await runSearch();
+      if ($("#search").value.trim() !== q) return;
+      const l = visibleFolios();
+      if (l.length) openFolio(l[0].id);
+    });
     $("#search-clear").onclick = () => { $("#search").value = ""; runSearch(); };
 
     $("#zoom-in").onclick = () => zoomAt(1.25);

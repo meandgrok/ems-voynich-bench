@@ -371,3 +371,9 @@ body.col-resizing .sheet img, body.col-resizing iframe { pointer-events: none; }
 .gx-line { display: block; position: absolute; transform-origin: 50% 50%; }
 #trans-body.gx-lines .ln.gx-line-row { align-items: flex-start; }
 #trans-body.gx-lines .ln.gx-line-row .ln-no { padding-top: 5px; }
+/* split-screen polish (around 760 px wide): the top bar keeps "Download All Folios" inside the window,
+   and the vellum may give up some of its 180 px minimum so the columns and an open note paper fit */
+@media (max-width: 1000px) {
+  .folio-title { min-width: 0; }
+  .stage-col { min-width: 120px; }
+}
