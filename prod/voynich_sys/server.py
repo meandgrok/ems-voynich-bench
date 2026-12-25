@@ -50,11 +50,31 @@ FETCH_LOCKS_GUARD = threading.Lock()
 
 
 def _skins_dir(start: Path) -> Path:
-    for p in [start, *start.resolve().parents]:
-        cand = p / "Maker_CC" / "ROM_DECK" / "skins"
-        if (cand / "dsc_serve.py").is_file():
+    env = os.environ.get("DECK_BUILTIN_SKINS", "").strip()
+    if env:
+        cand = Path(os.path.expandvars(os.path.expanduser(env)))
+        if (cand / "dsc_serve.py").is_file() or (cand / "dsc-load.js").is_file():
             return cand
+    for p in [start, *start.resolve().parents]:
+        for rel in (
+            (".mypi", "skins"),
+            ("skins",),
+            ("_hostdata", "skins"),
+            ("Maker_CC", "ROM_DECK", "skins"),
+            ("vendor", "skins"),
+        ):
+            cand = p.joinpath(*rel)
+            if (cand / "dsc_serve.py").is_file() or (cand / "dsc-load.js").is_file():
+                return cand
     return Path()
+
+
+def _rom_version() -> str:
+    try:
+        man = json.loads((ROM / "rom.manifest").read_text(encoding="utf-8-sig"))
+        return str(man.get("version") or "")
+    except (OSError, ValueError):
+        return ""
 
 
 _SK = _skins_dir(SYS)
@@ -640,7 +660,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         qs = parse_qs(url.query)
         path = unquote(url.path)
-        if _dsc_serve is not None and path.startswith("/skins/") and _dsc_serve.try_serve(self, path, start=SYS):
+        if _dsc_serve is not None and path.startswith("/skins/") and _dsc_serve.try_serve(self, path, start=_SK if _SK.is_dir() else SYS):
             return
         if path in ("/", "/index.html"):
             return self.file(SYS / "index.html")
@@ -661,7 +681,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/favicon.ico":
             return self.send_bytes(204, b"", "image/x-icon")
         if path == "/api/health":
-            return self.send_json(200, {"ok": True, "rom": "EMS-VOYNICH-BENCH", "sku": "elle.evb", "port": PORT})
+            return self.send_json(200, {"ok": True, "rom": "EMS-VOYNICH-BENCH", "sku": "elle.evb", "port": PORT, "version": _rom_version(), "skins_found": _SK.is_dir()})
         if path == "/api/folios":
             return self.send_json(200, {"folios": [folio_public(f) for f in FOLIOS], "sections": SECTIONS,
                                         "stats": {"canvases": len(FOLIOS), "eva_pages": len(PAGE_ORDER), "words": TOTAL_WORDS, "vocab": len(CONC)},
