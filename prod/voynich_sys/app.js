@@ -1435,6 +1435,8 @@
   }
   // window or layout got smaller: pull the widest columns back in so the vellum keeps its minimum
   function colFitAll() {
+    // narrow windows stack the panes and fold the rail, so the chosen column widths are left alone
+    if (window.matchMedia("(max-width: 680px)").matches) { colApply(); return; }
     for (let i = 0; i < 8; i++) {
       let used = colSplitsWidth();
       for (const k of Object.keys(COLS)) if (colShown(k)) used += colW[k];
@@ -1838,18 +1840,39 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
 
   // ---- custom sheets built on the ROM's own modal ----
-  function sheet(title, html) {
+  let sheetKind = null; // "shortcuts" | "credits" while a posh sheet is open
+  let sheetReturnFocus = null;
+  function sheetOpen() { return sheetKind !== null && !$("#modal-back").hidden; }
+  function closeSheet() {
+    if (!sheetOpen()) return;
     const back = $("#modal-back");
+    back.hidden = true;
+    sheetKind = null;
+    $("#modal-ok").onclick = null;
+    $("#modal-text").textContent = "";
+    if (sheetReturnFocus && sheetReturnFocus.isConnected) { try { sheetReturnFocus.focus({ preventScroll: true }); } catch (e) {} }
+    sheetReturnFocus = null;
+  }
+  function sheet(title, html, kind) {
+    const back = $("#modal-back");
+    if (!sheetOpen()) sheetReturnFocus = document.activeElement;
     $("#modal-title").textContent = title;
     $("#modal-text").innerHTML = html;
     $("#modal-input").hidden = true;
     $("#modal-cancel").hidden = true;
     $("#modal-ok").textContent = "Close";
     back.hidden = false;
-    const done = () => { back.hidden = true; $("#modal-ok").onclick = null; $("#modal-text").textContent = ""; };
-    $("#modal-ok").onclick = done;
+    sheetKind = kind;
+    $("#modal-ok").onclick = closeSheet;
     setTimeout(() => $("#modal-ok").focus(), 20);
   }
+  // Esc, the dimmed backdrop, and ? again all close the open sheet (toggle symmetry)
+  $("#modal-back").addEventListener("pointerdown", (e) => { if (e.target === $("#modal-back") && sheetOpen()) closeSheet(); });
+  window.addEventListener("keydown", (e) => {
+    if (!sheetOpen()) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeSheet(); return; }
+    if (e.key === "?" && !e.ctrlKey && !e.metaKey && !e.altKey && sheetKind === "shortcuts") { e.preventDefault(); e.stopPropagation(); closeSheet(); }
+  }, true);
   const SHORTCUTS = [
     ["Search folios or EVA words", "Ctrl K"],
     ["Open the first search match", "Enter"],
@@ -1864,14 +1887,14 @@
   ];
   function showShortcuts() {
     closeMore();
-    sheet("Keyboard shortcuts", '<div class="rw-shortcuts">' + SHORTCUTS.map(([a, k]) => "<span>" + a + "</span><kbd>" + k + "</kbd>").join("") + "</div>");
+    sheet("Keyboard shortcuts", '<div class="rw-shortcuts">' + SHORTCUTS.map(([a, k]) => "<span>" + a + "</span><kbd>" + k + "</kbd>").join("") + "</div>", "shortcuts");
   }
   function showCredits() {
     closeMore();
     sheet("Sources & credits",
       "<p>Yale Beinecke MS 408 images, Yale University Library, public domain.</p>" +
       "<p>ZL transliteration (IVTFF 2.0, EVA), voynich.nu, CC0.</p>" +
-      "<p>The manuscript and the transcription are read only; the notes and drawings are ours.</p>");
+      "<p>The manuscript and the transcription are read only; the notes and drawings are ours.</p>", "credits");
   }
   $("#shortcuts-btn").addEventListener("click", showShortcuts);
   $("#credits-btn").addEventListener("click", showCredits);
@@ -1915,4 +1938,39 @@
   }
   new MutationObserver(() => setTimeout(adapt, 30)).observe(note, { attributes: true, attributeFilter: ["hidden"] });
   document.querySelector("#show-browser").addEventListener("click", () => { foldedByNote = false; });
+})();
+
+
+/* posh pass: narrow windows (<= 680 px) fold the folio rail to its 46 px strip on arrival; the toggle
+   slides it over the bench and folds it again. Leaving the narrow width restores the earlier state. */
+(() => {
+  const browser = document.querySelector("#browser");
+  const hideBtn = document.querySelector("#toggle-browser");
+  const mq = window.matchMedia("(max-width: 680px)");
+  let narrow = false, wasHidden = false;
+  function sync() {
+    const shut = browser.classList.contains("hidden");
+    hideBtn.setAttribute("aria-pressed", String(!shut));
+    hideBtn.setAttribute("aria-label", shut ? "Show the folio browser" : "Hide the folio browser");
+    hideBtn.setAttribute("data-tip", shut ? "Show folios (Ctrl+B)" : "Hide folios (Ctrl+B)");
+    hideBtn.classList.toggle("is-on", !shut);
+  }
+  function apply() {
+    if (mq.matches && !narrow) {
+      narrow = true;
+      wasHidden = browser.classList.contains("hidden");
+      if (!wasHidden) { browser.classList.add("hidden"); sync(); }
+    } else if (!mq.matches && narrow) {
+      narrow = false;
+      if (!wasHidden && browser.classList.contains("hidden")) { browser.classList.remove("hidden"); sync(); }
+    }
+    window.dispatchEvent(new Event("resize"));
+  }
+  mq.addEventListener("change", apply);
+  apply();
+  // picking a folio from the slide-over folds it away again so the folio is in view
+  document.querySelector("#thumbs").addEventListener("click", (e) => {
+    if (!narrow || browser.classList.contains("hidden") || !e.target.closest(".thumb")) return;
+    setTimeout(() => { browser.classList.add("hidden"); sync(); window.dispatchEvent(new Event("resize")); }, 0);
+  });
 })();

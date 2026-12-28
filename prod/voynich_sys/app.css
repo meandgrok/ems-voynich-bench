@@ -797,3 +797,43 @@ body.rw-posh .stage-col { container-type: inline-size; }
   body.rw-posh .rw-canvas-head, body.rw-posh .tools { flex-wrap: wrap; row-gap: 4px; }
   body.rw-posh .folio-title { white-space: nowrap; }
 }
+
+
+/* posh pass: concordance lines and folio labels read in the skin's own ink (both skins >= 4.5:1) */
+body.rw-posh .conc-line { color: var(--dex-role-ink, var(--c-ink)); }
+body.rw-posh .conc-loc { color: var(--dex-role-ink-2, var(--c-ink)); }
+body.rw-posh .conc-row.here { background: var(--c-select); }
+
+/* posh pass: narrow windows (<= 680 px). The folio rail folds to its 46 px strip and slides over the
+   bench when opened (the toggle stays where it was clicked); the vellum sits above the transcription,
+   so the transcription keeps the full width beside the strip. */
+@media (max-width: 680px) {
+  body.rw-posh .work { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); }
+  body.rw-posh .work > .col-split { display: none !important; }
+  body.rw-posh .browser,
+  body.rw-posh .browser.hidden {
+    grid-column: 1; grid-row: 1 / -1;
+    width: 46px !important; flex: 0 0 46px !important;
+  }
+  body.rw-posh .browser:not(.hidden) {
+    position: absolute; left: 0; top: 0; bottom: 0; z-index: 45;
+    width: min(300px, calc(100% - 24px)) !important;
+    box-shadow: 14px 0 36px rgba(0, 0, 0, 0.38);
+    border-right: 1px solid var(--c-edge);
+  }
+  body.rw-posh .stage-col { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; }
+  body.rw-posh .trans {
+    grid-column: 2; grid-row: 2;
+    width: auto !important; min-width: 0;
+    border-left: 0; border-top: 1px solid var(--c-edge-soft);
+  }
+  body.rw-posh .work:has(> .trans.hidden) { grid-template-rows: minmax(0, 1fr); }
+  body.rw-posh .note {
+    position: absolute; top: 0; right: 0; bottom: 0; z-index: 40;
+    width: min(340px, calc(100% - 46px)) !important;
+    box-shadow: -14px 0 36px rgba(0, 0, 0, 0.38);
+  }
+  body.rw-posh .rw-canvas-head, body.rw-posh .tools { padding-left: 10px; padding-right: 10px; flex-wrap: wrap; row-gap: 4px; }
+  body.rw-posh .trans .pane-head, body.rw-posh .trans-body { padding-left: 12px; padding-right: 12px; }
+  body.rw-posh footer { flex-wrap: wrap; }
+}
