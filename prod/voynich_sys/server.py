@@ -616,7 +616,7 @@ def search(q: str) -> dict:
 # ------------------------------------------------------------------ HTTP
 TYPES = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".ttf": "font/ttf", ".txt": "text/plain; charset=utf-8",
-         ".jpg": "image/jpeg", ".yaml": "text/yaml; charset=utf-8"}
+         ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".yaml": "text/yaml; charset=utf-8"}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -666,6 +666,15 @@ class Handler(BaseHTTPRequestHandler):
             return self.file(SYS / "index.html")
         if path in ("/app.js", "/app.css"):
             return self.file(SYS / path[1:])
+        if path.startswith("/assets/"):
+            # Rosewood cartridge art and the shared action-icon sprite (posh HIG pass)
+            rel = path[len("/assets/"):]
+            parts = rel.split("/")
+            if rel and all(re.fullmatch(r"[A-Za-z0-9_.-]+", x) and x not in (".", "..") for x in parts):
+                target = SYS / "assets" / rel
+                if target.suffix.lower() in (".png", ".svg"):
+                    self.file(target)
+                    return
         if path.startswith("/fonts/"):
             name = Path(path).name
             return self.file(SYS / "fonts" / name, "max-age=86400")

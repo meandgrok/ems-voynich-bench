@@ -871,13 +871,13 @@
     bar.setAttribute("role", "group");
     bar.setAttribute("aria-label", "Mirror and rotate the Voynich glyphs");
     bar.innerHTML = '<span class="gx-label">Glyph</span>'
-      + '<button type="button" data-gx="mirror" title="Mirror the glyphs left to right">Mirror</button>'
-      + '<button type="button" data-gx="rot" title="Turn 90\u00b0 clockwise: 0\u00b0, 90\u00b0, 180\u00b0, 270\u00b0">Rotate 90\u00b0</button>'
-      + '<span class="gx-modes" role="group" title="By character: each glyph turns in place, letters keep their order. By word: the whole word turns as one piece. By line: each transcription line turns as one piece.">'
-      + '<button type="button" data-gx-mode="char" title="By character: each glyph turns in place, letters keep their left-to-right order">Char</button>'
-      + '<button type="button" data-gx-mode="word" title="By word: the whole word turns as one piece">Word</button>'
-      + '<button type="button" data-gx-mode="line" title="By line: each transcription line turns as one piece; a mirrored line reads right to left. The Word Note word turns as a whole.">Line</button></span>'
-      + '<button type="button" data-gx="reset" title="Back to the plain glyphs" hidden>Reset</button>';
+      + '<button type="button" data-gx="mirror" data-tip="Mirror the glyphs left to right">Mirror</button>'
+      + '<button type="button" data-gx="rot" data-tip="Turn 90\u00b0 clockwise: 0\u00b0, 90\u00b0, 180\u00b0, 270\u00b0">Rotate 90\u00b0</button>'
+      + '<span class="gx-modes" role="group" data-tip="By character: each glyph turns in place, letters keep their order. By word: the whole word turns as one piece. By line: each transcription line turns as one piece.">'
+      + '<button type="button" data-gx-mode="char" data-tip="By character: each glyph turns in place, letters keep their left-to-right order">Char</button>'
+      + '<button type="button" data-gx-mode="word" data-tip="By word: the whole word turns as one piece">Word</button>'
+      + '<button type="button" data-gx-mode="line" data-tip="By line: each transcription line turns as one piece; a mirrored line reads right to left. The Word Note word turns as a whole.">Line</button></span>'
+      + '<button type="button" data-gx="reset" data-tip="Back to the plain glyphs" hidden>Reset</button>';
     const showGlyphs = () => { if (S.script === "eva") setScript("glyphs"); };
     bar.querySelector('[data-gx="mirror"]').onclick = () => { S.gx.mirror = !S.gx.mirror; if (gxActive()) showGlyphs(); repaintGlyphs(); };
     bar.querySelector('[data-gx="rot"]').onclick = () => { S.gx.rot = (S.gx.rot + 90) % 360; if (gxActive()) showGlyphs(); repaintGlyphs(); };
@@ -1417,6 +1417,7 @@
   const SEARCH_PH = "folio (f1r) or EVA word (daiin)";
   const SEARCH_PH_SHORT = "folio or EVA word";
   function fitSearchPlaceholder() {
+    if (document.body.classList.contains("rw-posh")) { const i = document.querySelector("#search"); if (i && !i.value) i.placeholder = "folio or EVA word"; return; }
     const inp = $("#search");
     if (!inp || !inp.clientWidth) return;
     const cs = getComputedStyle(inp);
@@ -1661,3 +1662,257 @@
   window.EVB = S;
 })();
 
+
+/* ======================================================================
+   Rosewood OS posh HIG pass (Dec 27, 2026) · emsVOYNICH
+   Custom Rosewood tooltips (no browser title tooltips), host toast forwarding,
+   title bar "emsVOYNICH · <folio>", rail toggle symmetry, quiet More menu,
+   keyboard shortcuts sheet, sources & credits.
+   ====================================================================== */
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+
+  // ---- no browser-default tooltips: move every title into data-tip ----
+  function detitle(root) {
+    if (!root || root.nodeType !== 1) return;
+    const list = [];
+    if (root.hasAttribute("title")) list.push(root);
+    root.querySelectorAll("[title]").forEach((n) => list.push(n));
+    for (const n of list) {
+      const t = n.getAttribute("title");
+      n.removeAttribute("title");
+      if (t && !n.hasAttribute("data-tip")) n.setAttribute("data-tip", t);
+      if (t && !n.hasAttribute("aria-label") && !n.textContent.trim()) n.setAttribute("aria-label", t);
+    }
+  }
+  detitle(document.documentElement);
+  new MutationObserver((muts) => {
+    for (const m of muts) {
+      if (m.type === "attributes") detitle(m.target);
+      else m.addedNodes.forEach((n) => detitle(n));
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["title"] });
+
+  // ---- Rosewood tooltip ----
+  const tip = $("#rw-tip");
+  let tipFor = null, tipTimer = null;
+  function hideTip() { clearTimeout(tipTimer); tip.hidden = true; tipFor = null; }
+  function showTip(node) {
+    const text = node.getAttribute("data-tip");
+    if (!text) return;
+    tip.textContent = text;
+    tip.hidden = false;
+    const r = node.getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
+    let top = r.bottom + 7;
+    if (top + h > window.innerHeight - 8) top = r.top - h - 7;
+    tip.style.left = left + "px";
+    tip.style.top = Math.max(8, top) + "px";
+  }
+  document.addEventListener("pointerover", (e) => {
+    const node = e.target.closest && e.target.closest("[data-tip]");
+    if (!node || node === tipFor) return;
+    hideTip();
+    tipFor = node;
+    tipTimer = setTimeout(() => { if (tipFor === node && node.isConnected) showTip(node); }, 420);
+  });
+  document.addEventListener("pointerout", (e) => {
+    if (tipFor && !tipFor.contains(e.relatedTarget)) hideTip();
+  });
+  document.addEventListener("pointerdown", hideTip, true);
+  // A panel that opens under a resting pointer must not raise a tooltip until the pointer moves again.
+  document.addEventListener("pointermove", (e) => {
+    if (tipFor && !tipFor.isConnected) hideTip();
+    if (tipFor && !tip.hidden && !tipFor.matches(":hover")) hideTip();
+  }, true);
+  const tipWatch = setInterval(() => { if (tipFor && (!tipFor.isConnected || (!tip.hidden && !tipFor.matches(":hover")))) hideTip(); }, 300);
+  document.addEventListener("keydown", hideTip, true);
+  window.addEventListener("blur", hideTip);
+
+  // ---- toasts: forward to Rosewood OS when embedded, else local top-center toast ----
+  const toastEl = $("#rw-toast");
+  let toastTimer = null;
+  function toast(message, kind = "info") {
+    if (!message) return;
+    if (window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: "rosewood:toast", message, kind, rom: "elle.evb", source: "emsVOYNICH" }, "*"); } catch (e) {}
+      return;
+    }
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, kind === "warn" || kind === "error" ? 5200 : 3600);
+  }
+  window.EVBToast = toast;
+
+  // status line changes become quiet toasts only for failures worth noticing
+  const statusEl = $("#status");
+  let lastStatus = statusEl.textContent;
+  new MutationObserver(() => {
+    const t = statusEl.textContent.trim();
+    if (t && t !== lastStatus && /could not|not available/i.test(t)) toast(t, "error");
+    lastStatus = t;
+  }).observe(statusEl, { childList: true, characterData: true, subtree: true });
+
+  // note saved -> toast
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".note-actions .add, .frag .ok, .frag .rm");
+    if (!b) return;
+    setTimeout(() => {
+      const s = $("#note-saved");
+      if (b.classList.contains("rm")) return;
+      if (s && s.textContent === "saved") toast("Note saved.", "success");
+    }, 400);
+  });
+
+  // ---- title bar: emsVOYNICH · <folio> ----
+  const winTitle = $("#rw-win-title");
+  const folioTitle = $("#folio-title");
+  function syncTitle() {
+    const f = window.EVB && window.EVB.cur;
+    const label = f ? "emsVOYNICH · " + f : "emsVOYNICH";
+    if (winTitle.textContent !== label) winTitle.textContent = label;
+    if (document.title !== label) document.title = label;
+  }
+  new MutationObserver(syncTitle).observe(folioTitle, { childList: true, characterData: true, subtree: true });
+  syncTitle();
+
+  // ---- folio rail toggle symmetry ----
+  const browser = $("#browser");
+  const hideBtn = $("#toggle-browser");
+  const showBtn = $("#show-browser");
+  function syncRail() {
+    const shut = browser.classList.contains("hidden");
+    showBtn.hidden = !shut;
+    hideBtn.setAttribute("aria-pressed", String(!shut));
+    hideBtn.setAttribute("aria-label", shut ? "Show the folio browser" : "Hide the folio browser");
+    hideBtn.setAttribute("data-tip", shut ? "Show folios (Ctrl+B)" : "Hide folios (Ctrl+B)");
+    hideBtn.classList.toggle("is-on", !shut);
+    $("#toggle-trans").setAttribute("aria-pressed", String(!$("#trans").classList.contains("hidden")));
+    $("#toggle-vellum").setAttribute("aria-pressed", String(!$("#draw-tools").hidden));
+  }
+  showBtn.addEventListener("click", () => { hideBtn.click(); syncRail(); });
+  hideBtn.addEventListener("click", () => setTimeout(syncRail, 0));
+  $("#toggle-trans").addEventListener("click", () => setTimeout(syncRail, 0));
+  $("#toggle-vellum").addEventListener("click", () => setTimeout(syncRail, 0));
+  syncRail();
+
+  // ---- search clear only while there is something to clear ----
+  const search = $("#search");
+  const clearBtn = $("#search-clear");
+  const syncClear = () => { clearBtn.hidden = !search.value; };
+  search.addEventListener("input", syncClear);
+  clearBtn.addEventListener("click", () => setTimeout(syncClear, 0));
+  syncClear();
+
+  // ---- Folio note: the same button closes the folio note it opened ----
+  $("#folio-note").addEventListener("click", (e) => {
+    const n = window.EVB && window.EVB.note;
+    if (n && n.kind === "folio" && !$("#note").hidden && $("#folio-note").dataset.armed === "1") {
+      e.stopImmediatePropagation();
+      $("#note-close").click();
+      $("#folio-note").dataset.armed = "0";
+      $("#folio-note").classList.remove("is-on");
+    } else {
+      $("#folio-note").dataset.armed = "1";
+      setTimeout(() => $("#folio-note").classList.add("is-on"), 0);
+    }
+  }, true);
+  $("#note-close").addEventListener("click", () => { $("#folio-note").dataset.armed = "0"; $("#folio-note").classList.remove("is-on"); });
+
+  // ---- quiet More menu (rare utilities only) ----
+  const moreBtn = $("#more-btn");
+  const morePop = $("#more-pop");
+  function closeMore() { morePop.hidden = true; moreBtn.setAttribute("aria-expanded", "false"); }
+  moreBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = morePop.hidden;
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    morePop.hidden = !open;
+    moreBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".rw-more-wrap")) closeMore(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
+
+  // ---- custom sheets built on the ROM's own modal ----
+  function sheet(title, html) {
+    const back = $("#modal-back");
+    $("#modal-title").textContent = title;
+    $("#modal-text").innerHTML = html;
+    $("#modal-input").hidden = true;
+    $("#modal-cancel").hidden = true;
+    $("#modal-ok").textContent = "Close";
+    back.hidden = false;
+    const done = () => { back.hidden = true; $("#modal-ok").onclick = null; $("#modal-text").textContent = ""; };
+    $("#modal-ok").onclick = done;
+    setTimeout(() => $("#modal-ok").focus(), 20);
+  }
+  const SHORTCUTS = [
+    ["Search folios or EVA words", "Ctrl K"],
+    ["Open the first search match", "Enter"],
+    ["Previous / next folio", "Alt ← / Alt →"],
+    ["Show or hide the folio browser", "Ctrl B"],
+    ["Show or hide the transcription", "Ctrl T"],
+    ["Draw on vellum", "Ctrl D"],
+    ["Undo a vellum mark", "Ctrl Z"],
+    ["Zoom in / out", "Wheel"],
+    ["Keyboard shortcuts", "?"],
+    ["Close a menu or sheet", "Esc"],
+  ];
+  function showShortcuts() {
+    closeMore();
+    sheet("Keyboard shortcuts", '<div class="rw-shortcuts">' + SHORTCUTS.map(([a, k]) => "<span>" + a + "</span><kbd>" + k + "</kbd>").join("") + "</div>");
+  }
+  function showCredits() {
+    closeMore();
+    sheet("Sources & credits",
+      "<p>Yale Beinecke MS 408 images, Yale University Library, public domain.</p>" +
+      "<p>ZL transliteration (IVTFF 2.0, EVA), voynich.nu, CC0.</p>" +
+      "<p>The manuscript and the transcription are read only; the notes and drawings are ours.</p>");
+  }
+  $("#shortcuts-btn").addEventListener("click", showShortcuts);
+  $("#credits-btn").addEventListener("click", showCredits);
+
+  window.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (browser.classList.contains("hidden")) hideBtn.click(); search.focus(); search.select(); syncRail(); return; }
+    if (typing || !$("#modal-back").hidden) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") { e.preventDefault(); hideBtn.click(); syncRail(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "t") { e.preventDefault(); $("#toggle-trans").click(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") { e.preventDefault(); $("#toggle-vellum").click(); }
+    if (e.key === "?" && !e.ctrlKey && !e.metaKey) { e.preventDefault(); showShortcuts(); }
+  });
+})();
+
+
+/* posh pass: when the note paper opens and the vellum column would be squeezed thin,
+   fold the folio rail away (the Show folios button brings it back); restore it when the paper closes. */
+(() => {
+  const browser = document.querySelector("#browser");
+  const note = document.querySelector("#note");
+  const stageCol = document.querySelector(".stage-col");
+  let foldedByNote = false;
+  function adapt() {
+    const noteOpen = !note.hidden;
+    if (noteOpen && !browser.classList.contains("hidden") && stageCol.clientWidth < 380) {
+      browser.classList.add("hidden");
+      foldedByNote = true;
+      const hb = document.querySelector("#toggle-browser");
+      if (hb) { hb.setAttribute("aria-pressed", "false"); hb.setAttribute("aria-label", "Show the folio browser"); hb.setAttribute("data-tip", "Show folios (Ctrl+B)"); hb.classList.remove("is-on"); }
+      window.dispatchEvent(new Event("resize"));
+    } else if (!noteOpen && foldedByNote) {
+      foldedByNote = false;
+      if (browser.classList.contains("hidden")) {
+        browser.classList.remove("hidden");
+        const hb = document.querySelector("#toggle-browser");
+        if (hb) { hb.setAttribute("aria-pressed", "true"); hb.setAttribute("aria-label", "Hide the folio browser"); hb.setAttribute("data-tip", "Hide folios (Ctrl+B)"); hb.classList.add("is-on"); }
+        window.dispatchEvent(new Event("resize"));
+      }
+    }
+  }
+  new MutationObserver(() => setTimeout(adapt, 30)).observe(note, { attributes: true, attributeFilter: ["hidden"] });
+  document.querySelector("#show-browser").addEventListener("click", () => { foldedByNote = false; });
+})();

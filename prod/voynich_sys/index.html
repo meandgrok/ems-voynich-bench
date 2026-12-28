@@ -1,90 +1,133 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>EMS-VOYNICH-BENCH</title>
+  <title>emsVOYNICH</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="/app.css?v=5" />
+  <link rel="stylesheet" href="/app.css?v=6" />
   <script src="/skins/dsc-load.js?v=5" data-rom="elle.evb" data-pick data-default="native" data-launcher="/skins/"></script>
 </head>
-<body>
-  <header class="dex-shell" data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
+<body class="rw-posh">
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <symbol id="ev-prev" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+      <symbol id="ev-next" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+      <symbol id="ev-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="ev-folios" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></symbol>
+      <symbol id="ev-pen" viewBox="0 0 24 24"><path d="M16.2 4.3a2.05 2.05 0 0 1 2.9 2.9L8.4 17.9l-3.9 1 1-3.9Z"/><path d="m14.3 6.2 3.5 3.5"/></symbol>
+      <symbol id="ev-trans" viewBox="0 0 24 24"><path d="M4.5 6.5h15M4.5 10.5h11M4.5 14.5h15M4.5 18.5h8"/></symbol>
+      <symbol id="ev-note" viewBox="0 0 24 24"><path d="M6 3.75h8.5L19 8.25v12H6z"/><path d="M14.5 3.75v4.5H19"/><path d="M9 12.5h6M9 16h4"/></symbol>
+      <symbol id="ev-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+      <symbol id="ev-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+      <symbol id="ev-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+      <symbol id="ev-rotate" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.5v4.2h-4.2"/></symbol>
+      <symbol id="ev-levels" viewBox="0 0 24 24"><path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15"/><circle cx="9" cy="7.5" r="1.9"/><circle cx="15" cy="12" r="1.9"/><circle cx="11" cy="16.5" r="1.9"/></symbol>
+      <symbol id="ev-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.2 4.5v4.2h4.2"/></symbol>
+      <symbol id="ev-flip-h" viewBox="0 0 24 24"><path d="M12 3.5v17"/><path d="M9 7 4.5 12 9 17z"/><path d="M15 7l4.5 5-4.5 5z"/></symbol>
+      <symbol id="ev-flip-v" viewBox="0 0 24 24"><path d="M3.5 12h17"/><path d="M7 9 12 4.5 17 9z"/><path d="M7 15l5 4.5 5-4.5z"/></symbol>
+      <symbol id="ev-keys" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></symbol>
+      <symbol id="ev-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ev-mirror" viewBox="0 0 24 24"><path d="M12 3.5v17"/><path d="M8.5 7.5 4.5 12l4 4.5"/><path d="M15.5 7.5 19.5 12l-4 4.5"/></symbol>
+      <symbol id="ev-undo" viewBox="0 0 24 24"><path d="M8.5 6 4.5 10l4 4"/><path d="M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+      <symbol id="ev-eye" viewBox="0 0 24 24"><path d="M2.75 12S6.5 5.75 12 5.75 21.25 12 21.25 12 17.5 18.25 12 18.25 2.75 12 2.75 12Z"/><circle cx="12" cy="12" r="2.75"/></symbol>
+      <symbol id="ev-trash" viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.75h5V7"/><path d="M6.5 7l1 12.25h9L17.5 7"/></symbol>
+      <symbol id="ev-pan" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="m9.5 6 2.5-2.5L14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5 3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol>
+      <symbol id="ev-highlight" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5-7.5 7.5H7l-1-3z"/><path d="M4 20.5h16"/></symbol>
+      <symbol id="ev-box" viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="13" rx="1.5" stroke-dasharray="3 2.5"/></symbol>
+      <symbol id="ev-label" viewBox="0 0 24 24"><path d="M5 6.5h14M12 6.5v12M9 18.5h6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="dex-shell rw-win-bar" data-rw-standalone-header data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
     <span class="dex-shell-spine" aria-hidden="true"></span>
-    <span class="deck-chip dex-shell-chip" data-deck-menu title="EMS · Deck menu (Alt+M)">EMS</span>
-    <span class="deck-title dex-shell-mark" data-shell-stamp="ON FILE">EMS VOYNICH BENCH</span>
+    <button type="button" class="rw-cart-btn deck-chip" data-deck-menu aria-label="Cartridge menu" data-tip="Cartridge menu">
+      <img class="cart-dark" src="/assets/icons/dark/emsVOYNICH_64.png" alt="" />
+      <img class="cart-light" src="/assets/icons/light/emsVOYNICH_64.png" alt="" />
+    </button>
+    <span class="deck-title dex-shell-mark rw-win-title" id="rw-win-title">emsVOYNICH</span>
     <span class="deck-spacer"></span>
     <span class="dex-shell-tape" aria-hidden="true"></span>
     <div data-deck-window-controls></div>
   </header>
-
-  <div class="bar" id="topbar">
-    <button type="button" data-deck-menu data-dsc-pick-chip title="Theme">Theme</button>
-    <button type="button" id="toggle-browser" title="Show or hide the folio browser">Folios</button>
-    <button type="button" id="prev-folio" title="Previous folio">&#9664;</button>
-    <span id="folio-title" class="folio-title">Yale Beinecke MS 408</span>
-    <button type="button" id="next-folio" title="Next folio">&#9654;</button>
-    <span class="sep"></span>
-    <button type="button" id="toggle-vellum" title="Draw and write on the vellum">Draw on vellum</button>
-    <button type="button" id="toggle-trans" title="Show or hide the EVA transcription">Transcription</button>
-    <span class="spacer"></span>
-    <span id="saved-count" class="saved-count"></span>
-    <button type="button" id="download-all" class="gold">Download All Folios</button>
-  </div>
 
   <div class="dl" id="dl-panel" hidden>
     <span id="dl-text">Download All Folios</span>
     <div class="dl-track"><div class="dl-fill" id="dl-fill"></div></div>
     <button type="button" id="dl-pause">Pause</button>
     <button type="button" id="dl-cancel">Cancel</button>
-    <button type="button" id="dl-close" title="Hide">&#10005;</button>
+    <button type="button" id="dl-close" class="rw-ghost rw-icon-btn" aria-label="Hide download progress" data-tip="Hide"><svg class="rw-ic"><use href="#ev-close"/></svg></button>
   </div>
 
   <main class="work">
-    <aside class="browser" id="browser">
+    <aside class="browser rw-rail" id="browser">
       <div class="search-row">
-        <input type="text" id="search" placeholder="folio (f1r) or EVA word (daiin)" spellcheck="false" autocomplete="off" />
-        <button type="button" id="search-clear" title="Clear search">&#10005;</button>
+        <button type="button" id="toggle-browser" class="rw-ghost rw-icon-btn" aria-label="Hide the folio browser" aria-pressed="true" data-tip="Hide folios"><svg class="rw-ic"><use href="#ev-folios"/></svg></button>
+        <input type="text" id="search" placeholder="folio (f1r) or EVA word (daiin)" spellcheck="false" autocomplete="off" aria-label="Search folios or EVA words" />
+        <button type="button" id="search-clear" class="rw-ghost rw-icon-btn" aria-label="Clear search" data-tip="Clear search"><svg class="rw-ic"><use href="#ev-close"/></svg></button>
       </div>
       <div class="sections" id="sections"></div>
       <div class="search-note" id="search-note" hidden></div>
       <div class="thumbs" id="thumbs"></div>
+      <div class="rail-foot">
+        <span id="saved-count" class="saved-count"></span>
+        <button type="button" id="download-all" class="rw-quiet-btn"><svg class="rw-ic"><use href="#ev-download"/></svg><span>Download All Folios</span></button>
+      </div>
     </aside>
 
-    <div class="col-split" id="split-browser" data-col="browser" role="separator" aria-orientation="vertical" aria-label="Resize the folio browser" title="Drag to resize the folio browser · double-click to reset" tabindex="0"></div>
+    <div class="col-split" id="split-browser" data-col="browser" role="separator" aria-orientation="vertical" aria-label="Resize the folio browser" data-tip="Drag to resize the folio browser · double-click to reset" tabindex="0"></div>
 
     <section class="stage-col">
+      <div class="bar rw-canvas-head" id="topbar">
+        <button type="button" id="show-browser" class="rw-ghost rw-icon-btn" aria-label="Show the folio browser" aria-pressed="false" data-tip="Show folios" hidden><svg class="rw-ic"><use href="#ev-folios"/></svg></button>
+        <button type="button" data-deck-menu data-dsc-pick-chip hidden>Theme</button>
+        <button type="button" id="prev-folio" class="rw-ghost rw-icon-btn" aria-label="Previous folio" data-tip="Previous folio (Alt+←)"><svg class="rw-ic"><use href="#ev-prev"/></svg></button>
+        <span id="folio-title" class="folio-title">Yale Beinecke MS 408</span>
+        <button type="button" id="next-folio" class="rw-ghost rw-icon-btn" aria-label="Next folio" data-tip="Next folio (Alt+→)"><svg class="rw-ic"><use href="#ev-next"/></svg></button>
+        <span class="spacer"></span>
+        <button type="button" id="toggle-vellum" class="rw-ghost rw-text-btn" aria-pressed="false" aria-label="Draw on vellum" data-tip="Draw and write on the vellum"><svg class="rw-ic"><use href="#ev-pen"/></svg><span>Draw on vellum</span></button>
+        <button type="button" id="toggle-trans" class="rw-ghost rw-text-btn" aria-pressed="true" aria-label="Transcription" data-tip="Show or hide the EVA transcription"><svg class="rw-ic"><use href="#ev-trans"/></svg><span>Transcription</span></button>
+        <button type="button" id="folio-note" class="rw-ghost rw-text-btn" aria-label="Folio note" data-tip="Note paper for this folio"><svg class="rw-ic"><use href="#ev-note"/></svg><span>Folio note</span></button>
+        <span class="rw-act-sep" aria-hidden="true"></span>
+        <span class="pop-wrap rw-more-wrap">
+          <button type="button" id="more-btn" class="rw-ghost rw-icon-btn" aria-haspopup="true" aria-expanded="false" aria-label="More" data-tip="More"><svg class="rw-ic"><use href="#ev-more"/></svg></button>
+          <div class="pop rw-menu" id="more-pop" role="menu" hidden>
+            <button type="button" role="menuitem" id="shortcuts-btn"><svg class="rw-ic"><use href="#ev-keys"/></svg><span>Keyboard shortcuts</span><kbd>?</kbd></button>
+            <button type="button" role="menuitem" id="credits-btn"><svg class="rw-ic"><use href="/assets/rosewood-action-icons-sprite.svg#rw-ic-cabinet-info"/></svg><span>Sources &amp; credits</span></button>
+          </div>
+        </span>
+      </div>
+
       <div class="tools" id="view-tools">
-        <span class="tool-label">Zoom</span>
-        <button type="button" id="zoom-out" title="Zoom out">&minus;</button>
-        <input type="range" id="zoom-slider" class="zoom-slider" min="25" max="500" step="1" value="100" aria-label="Zoom" title="Zoom" />
-        <button type="button" id="zoom-in" title="Zoom in">+</button>
+        <button type="button" id="zoom-out" class="rw-ghost rw-icon-btn" aria-label="Zoom out" data-tip="Zoom out"><svg class="rw-ic"><use href="#ev-minus"/></svg></button>
+        <input type="range" id="zoom-slider" class="zoom-slider" min="25" max="500" step="1" value="100" aria-label="Zoom" data-tip="Zoom" />
+        <button type="button" id="zoom-in" class="rw-ghost rw-icon-btn" aria-label="Zoom in" data-tip="Zoom in"><svg class="rw-ic"><use href="#ev-plus"/></svg></button>
         <span id="zoom-read" class="readout">100%</span>
-        <button type="button" id="view-fit">Fit</button>
-        <button type="button" id="view-100">100%</button>
+        <button type="button" id="view-fit" class="rw-ghost rw-text-btn">Fit</button>
+        <button type="button" id="view-100" class="rw-ghost rw-text-btn">100%</button>
         <span class="sep"></span>
         <span class="pop-wrap">
-          <button type="button" id="rot-btn" class="pop-btn" aria-haspopup="true" aria-expanded="false" title="Rotate and flip the folio">Rotate / Flip <span class="badge" id="rot-badge" hidden></span> &#9662;</button>
+          <button type="button" id="rot-btn" class="pop-btn rw-ghost rw-text-btn" aria-haspopup="true" aria-expanded="false" aria-label="Rotate / Flip" data-tip="Rotate and flip the folio"><svg class="rw-ic"><use href="#ev-rotate"/></svg><span>Rotate / Flip</span> <span class="badge" id="rot-badge" hidden></span></button>
           <div class="pop" id="rot-pop" hidden>
             <div class="pop-title">Rotate / Flip</div>
             <div class="pop-row">
-              <button type="button" id="flip-h" title="Horizontal mirror">Flip H</button>
-              <button type="button" id="flip-v" title="Vertical flip">Flip V</button>
+              <button type="button" id="flip-h" data-tip="Horizontal mirror">Flip H</button>
+              <button type="button" id="flip-v" data-tip="Vertical flip">Flip V</button>
             </div>
             <div class="pop-row">
-              <button type="button" id="rot-ccw" title="Rotate 90&#176; counter-clockwise">&#8634; 90&#176;</button>
-              <button type="button" id="rot-cw" title="Rotate 90&#176; clockwise">&#8635; 90&#176;</button>
-              <button type="button" id="rot-180" title="Rotate 180&#176;">180&#176;</button>
+              <button type="button" id="rot-ccw" data-tip="Rotate 90&#176; counter-clockwise">&#8634; 90&#176;</button>
+              <button type="button" id="rot-cw" data-tip="Rotate 90&#176; clockwise">&#8635; 90&#176;</button>
+              <button type="button" id="rot-180" data-tip="Rotate 180&#176;">180&#176;</button>
             </div>
-            <label class="pop-slider" title="Free-angle rotation">
+            <label class="pop-slider" data-tip="Free-angle rotation">
               <span>Angle</span>
               <input type="range" id="rot-dial" min="0" max="360" step="0.5" value="0" />
               <span id="rot-read" class="readout">0&#176;</span>
             </label>
-            <div class="pop-row end"><button type="button" id="rot-reset" title="No rotation, no flip">Reset</button></div>
+            <div class="pop-row end"><button type="button" id="rot-reset" data-tip="No rotation, no flip">Reset</button></div>
           </div>
         </span>
         <span class="pop-wrap">
-          <button type="button" id="fx-btn" class="pop-btn" aria-haspopup="true" aria-expanded="false" title="Contrast, brightness, levels and invert for faded ink">Image / Levels <span class="badge dot" id="fx-badge" hidden></span> &#9662;</button>
+          <button type="button" id="fx-btn" class="pop-btn rw-ghost rw-text-btn" aria-haspopup="true" aria-expanded="false" aria-label="Image / Levels" data-tip="Contrast, brightness, levels and invert for faded ink"><svg class="rw-ic"><use href="#ev-levels"/></svg><span>Image / Levels</span> <span class="badge dot" id="fx-badge" hidden></span></button>
           <div class="pop" id="fx-pop" hidden>
             <div class="pop-title">Image / Levels</div>
             <label class="pop-slider"><span>Contrast</span><input type="range" id="fx-contrast" min="50" max="250" step="1" value="100" /><span id="fx-contrast-read" class="readout">100%</span></label>
@@ -94,12 +137,12 @@
             <label class="pop-slider"><span>White point</span><input type="range" id="fx-white" min="20" max="100" step="1" value="100" /><span id="fx-white-read" class="readout">100%</span></label>
             <label class="pop-slider"><span>Gamma</span><input type="range" id="fx-gamma" min="0.4" max="2.5" step="0.05" value="1" /><span id="fx-gamma-read" class="readout">1.00</span></label>
             <div class="pop-row end">
-              <button type="button" id="fx-invert" title="Invert for faded ink">Invert</button>
-              <button type="button" id="fx-reset" title="Back to the plain image">Reset</button>
+              <button type="button" id="fx-invert" data-tip="Invert for faded ink">Invert</button>
+              <button type="button" id="fx-reset" data-tip="Back to the plain image">Reset</button>
             </div>
           </div>
         </span>
-        <button type="button" id="view-reset" title="Fit, no mirror, flip or rotation">Reset</button>
+        <button type="button" id="view-reset" class="rw-ghost rw-icon-btn" aria-label="Reset view" data-tip="Reset view: fit, no mirror, flip or rotation"><svg class="rw-ic"><use href="#ev-reset"/></svg></button>
         <span class="spacer"></span>
         <span id="img-state" class="img-state"></span>
       </div>
@@ -115,18 +158,18 @@
       </svg>
 
       <div class="draw-tools" id="draw-tools" hidden>
-        <button type="button" data-tool="pan" class="tool">Select / Pan</button>
-        <button type="button" data-tool="ink" class="tool">Ink Pen</button>
-        <button type="button" data-tool="highlight" class="tool">Highlighter</button>
-        <button type="button" data-tool="box" class="tool">Region Box</button>
-        <button type="button" data-tool="label" class="tool">Text Label</button>
+        <button type="button" data-tool="pan" class="tool rw-ghost rw-icon-btn" aria-label="Select / Pan" data-tip="Select / Pan"><svg class="rw-ic"><use href="#ev-pan"/></svg></button>
+        <button type="button" data-tool="ink" class="tool rw-ghost rw-icon-btn" aria-label="Ink Pen" data-tip="Ink Pen"><svg class="rw-ic"><use href="#ev-pen"/></svg></button>
+        <button type="button" data-tool="highlight" class="tool rw-ghost rw-icon-btn" aria-label="Highlighter" data-tip="Highlighter"><svg class="rw-ic"><use href="#ev-highlight"/></svg></button>
+        <button type="button" data-tool="box" class="tool rw-ghost rw-icon-btn" aria-label="Region Box" data-tip="Region Box"><svg class="rw-ic"><use href="#ev-box"/></svg></button>
+        <button type="button" data-tool="label" class="tool rw-ghost rw-icon-btn" aria-label="Text Label" data-tip="Text Label"><svg class="rw-ic"><use href="#ev-label"/></svg></button>
         <span class="sep"></span>
         <span class="swatches" id="swatches"></span>
         <label class="dial">width <input type="range" id="pen-width" min="1" max="30" step="1" value="4" /></label>
         <span class="sep"></span>
-        <button type="button" id="draw-undo">Undo</button>
-        <button type="button" id="draw-visible">Hide Layer</button>
-        <button type="button" id="draw-clear">Clear</button>
+        <button type="button" id="draw-undo" class="rw-ghost rw-icon-btn" aria-label="Undo" data-tip="Undo (Ctrl+Z)"><svg class="rw-ic"><use href="#ev-undo"/></svg></button>
+        <button type="button" id="draw-visible" class="rw-ghost rw-text-btn">Hide Layer</button>
+        <button type="button" id="draw-clear" class="rw-ghost rw-icon-btn" aria-label="Clear vellum" data-tip="Clear vellum"><svg class="rw-ic"><use href="#ev-trash"/></svg></button>
         <span class="spacer"></span>
         <span id="draw-state" class="img-state"></span>
       </div>
@@ -140,35 +183,34 @@
       </div>
     </section>
 
-    <div class="col-split" id="split-trans" data-col="trans" role="separator" aria-orientation="vertical" aria-label="Resize the transcription pane" title="Drag to resize the transcription · double-click to reset" tabindex="0"></div>
+    <div class="col-split" id="split-trans" data-col="trans" role="separator" aria-orientation="vertical" aria-label="Resize the transcription pane" data-tip="Drag to resize the transcription · double-click to reset" tabindex="0"></div>
 
     <aside class="trans" id="trans">
       <div class="pane-head">
         <span id="trans-title">EVA transcription</span>
-        <span class="script-toggle" id="script-toggle" role="group" title="How the transcription is written">
-          <button type="button" data-script="glyphs" title="Voynich script (VoynichEVA font)">Glyphs</button>
-          <button type="button" data-script="eva" class="is-on" title="EVA transliteration (ASCII)">EVA</button>
-          <button type="button" data-script="inter" title="Voynich glyph over its EVA transliteration, word by word">Interlinear</button>
+        <span class="script-toggle" id="script-toggle" role="group" aria-label="How the transcription is written">
+          <button type="button" data-script="glyphs" data-tip="Voynich script (VoynichEVA font)">Glyphs</button>
+          <button type="button" data-script="eva" class="is-on" data-tip="EVA transliteration (ASCII)">EVA</button>
+          <button type="button" data-script="inter" data-tip="Voynich glyph over its EVA transliteration, word by word">Interlinear</button>
         </span>
-        <button type="button" id="folio-note" title="Note paper for this folio">Folio note</button>
       </div>
       <div class="trans-body" id="trans-body"></div>
     </aside>
 
-    <div class="col-split" id="split-note" data-col="note" role="separator" aria-orientation="vertical" aria-label="Resize the note paper" title="Drag to resize the note paper · double-click to reset" tabindex="0"></div>
+    <div class="col-split" id="split-note" data-col="note" role="separator" aria-orientation="vertical" aria-label="Resize the note paper" data-tip="Drag to resize the note paper · double-click to reset" tabindex="0"></div>
 
     <aside class="note" id="note" hidden>
       <div class="pane-head paper-strip">
         <span class="kind" id="note-kind">note paper</span>
         <span class="name" id="note-title"></span>
-        <button type="button" id="note-close" title="close the paper. the note stays.">&#10005;</button>
+        <button type="button" id="note-close" class="rw-ghost rw-icon-btn" aria-label="Close the paper. The note stays." data-tip="Close the paper. The note stays."><svg class="rw-ic"><use href="#ev-close"/></svg></button>
       </div>
       <div class="note-body" id="note-body"></div>
     </aside>
   </main>
 
   <footer>
-    <span>Yale Beinecke MS 408 images, Yale University Library, public domain. ZL transliteration (IVTFF 2.0, EVA), voynich.nu. The manuscript and the transcription are read only; the notes and drawings are ours.</span>
+    <span class="credit-line">Yale Beinecke MS 408 · Yale University Library, public domain. ZL transliteration (IVTFF 2.0, EVA) · voynich.nu.</span>
     <span id="status" class="status"></span>
   </footer>
 
@@ -184,7 +226,9 @@
     </div>
   </div>
 
-  <script src="/app.js?v=5"></script>
+  <div class="rw-tooltip" id="rw-tip" role="tooltip" hidden></div>
+  <div class="rw-toast" id="rw-toast" role="status" hidden></div>
+
+  <script src="/app.js?v=6"></script>
 </body>
 </html>
-
