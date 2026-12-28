@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <title>emsVOYNICH</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="/app.css?v=6" />
+  <link rel="stylesheet" href="/app.css?v=7" />
   <script src="/skins/dsc-load.js?v=5" data-rom="elle.evb" data-pick data-default="native" data-launcher="/skins/"></script>
 </head>
 <body class="rw-posh">
@@ -34,6 +34,7 @@
       <symbol id="ev-pan" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="m9.5 6 2.5-2.5L14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5 3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol>
       <symbol id="ev-highlight" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5-7.5 7.5H7l-1-3z"/><path d="M4 20.5h16"/></symbol>
       <symbol id="ev-box" viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="13" rx="1.5" stroke-dasharray="3 2.5"/></symbol>
+      <symbol id="ev-wordboxes" viewBox="0 0 24 24"><rect x="3.5" y="5" width="7.5" height="5.5" rx="1.2"/><rect x="13" y="5" width="7.5" height="5.5" rx="1.2"/><rect x="3.5" y="13.5" width="11" height="5.5" rx="1.2"/><rect x="16.5" y="13.5" width="4" height="5.5" rx="1.2"/></symbol>
       <symbol id="ev-label" viewBox="0 0 24 24"><path d="M5 6.5h14M12 6.5v12M9 18.5h6"/></symbol>
     </defs>
   </svg>
@@ -142,6 +143,7 @@
             </div>
           </div>
         </span>
+        <button type="button" id="toggle-word-boxes" class="rw-ghost rw-text-btn" aria-pressed="false" aria-label="Word boxes" data-tip="Show word outlines on the vellum (W)" hidden><svg class="rw-ic"><use href="#ev-wordboxes"/></svg><span>Word boxes</span></button>
         <button type="button" id="view-reset" class="rw-ghost rw-icon-btn" aria-label="Reset view" data-tip="Reset view: fit, no mirror, flip or rotation"><svg class="rw-ic"><use href="#ev-reset"/></svg></button>
         <span class="spacer"></span>
         <span id="img-state" class="img-state"></span>
@@ -178,6 +180,7 @@
         <div class="stage-msg" id="stage-msg">Pick a folio from the browser.</div>
         <div class="sheet" id="sheet" hidden>
           <img id="vellum" alt="" draggable="false" />
+          <svg id="word-layer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
           <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
       </div>
@@ -210,7 +213,7 @@
   </main>
 
   <footer>
-    <span class="credit-line">Yale Beinecke MS 408 · Yale University Library, public domain. ZL transliteration (IVTFF 2.0, EVA) · voynich.nu.</span>
+    <span class="credit-line">Yale Beinecke MS 408 · Yale University Library, public domain. ZL transliteration (IVTFF 2.0, EVA) · voynich.nu. Word boxes · Voynichese Project (Apache 2.0) &amp; A. Placa (CC BY 4.0).</span>
     <span id="status" class="status"></span>
   </footer>
 
@@ -226,9 +229,10 @@
     </div>
   </div>
 
+  <div class="wb-pill" id="wb-pill" hidden></div>
   <div class="rw-tooltip" id="rw-tip" role="tooltip" hidden></div>
   <div class="rw-toast" id="rw-toast" role="status" hidden></div>
 
-  <script src="/app.js?v=6"></script>
+  <script src="/app.js?v=7"></script>
 </body>
 </html>

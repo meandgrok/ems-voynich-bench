@@ -14,6 +14,7 @@
     script: "eva",
     gx: { mirror: false, rot: 0, mode: "char" },
     draw: { on: false, tool: "pan", color: "#8a2818", width: 4, visible: true, items: [], undo: [], selected: null, dirty: false, wordBox: null },
+    wordBoxes: { show: false, boxes: [], hoverIdx: -1, hoverWord: null, hoverKey: null, selWord: null, selKey: null },
     note: null,
   };
 
@@ -176,6 +177,7 @@
       sheet.style.width = img.naturalWidth + "px";
       sheet.style.height = img.naturalHeight + "px";
       $("#overlay").setAttribute("viewBox", "0 0 " + img.naturalWidth + " " + img.naturalHeight);
+      $("#word-layer").setAttribute("viewBox", "0 0 " + img.naturalWidth + " " + img.naturalHeight);
       if (prev !== id) resetView(false);
       applyView();
       f.saved = true;
@@ -194,6 +196,8 @@
     S.draw.dirty = false;
     if (S.draw.items.length) S.vellumSet.add(id);
     drawState("");
+    loadWordBoxes(data, img.naturalWidth, img.naturalHeight, jump);
+    renderWordLayer();
     renderOverlay();
     renderTranscription(data, jump);
     renderThumbs();
@@ -322,6 +326,186 @@
     e.preventDefault();
     zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
   }, { passive: false });
+
+  // ------------------------------------------------------------ clickable word boxes (two-way EVA sync)
+  const wordLayer = $("#word-layer");
+  const wbPill = $("#wb-pill");
+  function wbInteractive() {
+    return Boolean(S.wordBoxes.boxes.length && !S.draw.wordBox && !(S.draw.on && S.draw.tool !== "pan"));
+  }
+  function loadWordBoxes(data, nw, nh, jump) {
+    const wb = S.wordBoxes;
+    wb.boxes = [];
+    wb.hoverIdx = -1;
+    wb.hoverWord = null;
+    wb.hoverKey = null;
+    if (wbPill) wbPill.hidden = true;
+    stage.classList.remove("wb-hit");
+    const scale = data.word_boxes_scale || 10000;
+    const pages = data.word_boxes || [];
+    if (nw > 0 && nh > 0 && pages.length) {
+      for (const pg of pages) {
+        const pName = pg.p || "";
+        for (const raw of (pg.b || [])) {
+          const x = (raw[0] / scale) * nw;
+          const y = (raw[1] / scale) * nh;
+          const w = (raw[2] / scale) * nw;
+          const h = (raw[3] / scale) * nh;
+          const word = raw[4] || "";
+          const n = raw[5] || "";
+          const i = raw[6] != null ? raw[6] : -1;
+          const key = (pName && n && i >= 0) ? (pName + ":" + n + ":" + i) : "";
+          wb.boxes.push({ x, y, w, h, area: w * h, word, page: pName, n, i, key, el: null });
+        }
+      }
+    }
+    if (jump && jump.word) {
+      wb.selWord = jump.word;
+      wb.selKey = (jump.page && jump.n && jump.i != null) ? (jump.page + ":" + jump.n + ":" + jump.i) : null;
+    } else if (S.note && S.note.kind === "word" && S.note.ref && S.note.ref.word) {
+      wb.selWord = S.note.ref.word;
+      wb.selKey = null;
+    } else {
+      wb.selWord = null;
+      wb.selKey = null;
+    }
+    syncWordBoxButton();
+  }
+  function syncWordBoxButton() {
+    const btn = $("#toggle-word-boxes");
+    if (!btn) return;
+    const has = S.wordBoxes.boxes.length > 0;
+    btn.hidden = !has;
+    const on = has && S.wordBoxes.show;
+    btn.setAttribute("aria-pressed", String(on));
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("data-tip", on ? "Hide word outlines on the vellum (W)" : "Show word outlines on the vellum (W)");
+    wordLayer.classList.toggle("is-shown", on);
+  }
+  function renderWordLayer() {
+    wordLayer.innerHTML = "";
+    wordLayer.classList.toggle("is-shown", S.wordBoxes.show && S.wordBoxes.boxes.length > 0);
+    const wordNotes = noteSet("word");
+    const frag = document.createDocumentFragment();
+    S.wordBoxes.boxes.forEach((b, idx) => {
+      const r = el("rect", {
+        x: b.x.toFixed(1),
+        y: b.y.toFixed(1),
+        width: Math.max(1, b.w).toFixed(1),
+        height: Math.max(1, b.h).toFixed(1),
+        rx: Math.max(2, Math.min(8, b.h * 0.14)).toFixed(1),
+        class: "wb-rect" + (wordNotes.has(b.word) ? " wb-noted" : ""),
+      });
+      r.dataset.wb = String(idx);
+      b.el = r;
+      frag.appendChild(r);
+    });
+    wordLayer.appendChild(frag);
+    syncWordLayerClasses();
+  }
+  function syncWordLayerClasses() {
+    const wb = S.wordBoxes;
+    for (let idx = 0; idx < wb.boxes.length; idx++) {
+      const b = wb.boxes[idx];
+      if (!b.el) continue;
+      const isHover = (idx === wb.hoverIdx) || (wb.hoverKey && b.key === wb.hoverKey) || (!wb.hoverKey && wb.hoverWord && b.word === wb.hoverWord);
+      const isExact = Boolean(wb.selKey && b.key === wb.selKey);
+      const isSel = isExact || Boolean(wb.selWord && b.word === wb.selWord);
+      b.el.classList.toggle("wb-hover", isHover);
+      b.el.classList.toggle("wb-sel", isSel);
+      b.el.classList.toggle("wb-exact", isExact);
+    }
+  }
+  function hitWordBox(pt) {
+    const boxes = S.wordBoxes.boxes;
+    if (!boxes.length) return -1;
+    const pad = Math.max(4, (sheet.offsetWidth || 2500) * 0.002);
+    let best = -1;
+    let bestArea = Infinity;
+    for (let i = 0; i < boxes.length; i++) {
+      const b = boxes[i];
+      if (pt.x >= b.x - pad && pt.x <= b.x + b.w + pad && pt.y >= b.y - pad && pt.y <= b.y + b.h + pad) {
+        if (b.area < bestArea) { bestArea = b.area; best = i; }
+      }
+    }
+    return best;
+  }
+  function panToWordBox(b) {
+    if (!b || sheet.hidden) return;
+    const pt = overlay.createSVGPoint();
+    pt.x = b.x + b.w / 2;
+    pt.y = b.y + b.h / 2;
+    const m = overlay.getScreenCTM();
+    if (!m) return;
+    const sp = pt.matrixTransform(m);
+    const sr = stage.getBoundingClientRect();
+    const margin = 56;
+    if (sp.x >= sr.left + margin && sp.x <= sr.right - margin && sp.y >= sr.top + margin && sp.y <= sr.bottom - margin) return;
+    S.view.px += (sr.left + sr.width / 2) - sp.x;
+    S.view.py += (sr.top + sr.height / 2) - sp.y;
+    applyView();
+  }
+  function markEvaHover(b) {
+    document.querySelectorAll(".w.is-wb-hover").forEach((x) => x.classList.remove("is-wb-hover"));
+    if (!b) return;
+    if (b.page && b.n && b.i >= 0) {
+      const row = document.querySelector('.ln[data-page="' + b.page + '"][data-n="' + b.n + '"]');
+      const exact = row && row.querySelector('.w[data-i="' + b.i + '"]');
+      if (exact) { exact.classList.add("is-wb-hover"); return; }
+    }
+    document.querySelectorAll('.w[data-word="' + CSS.escape(b.word) + '"]').forEach((x) => x.classList.add("is-wb-hover"));
+  }
+  function placeWbPill(b, clientX, clientY) {
+    if (!wbPill) return;
+    if (!b) { wbPill.hidden = true; return; }
+    const noted = noteSet("word").has(b.word);
+    const loc = (b.page && b.n) ? (b.page + "." + b.n) : "";
+    wbPill.innerHTML =
+      '<span class="wb-pill-voy">' + esc(b.word) + '</span>' +
+      '<span>' + esc(b.word) + '</span>' +
+      (loc ? '<span class="wb-pill-meta">' + esc(loc) + '</span>' : '') +
+      (noted ? '<span class="wb-pill-dot" aria-label="has note"></span>' : '');
+    wbPill.hidden = false;
+    const pr = wbPill.getBoundingClientRect();
+    const x = Math.min(window.innerWidth - pr.width - 12, Math.max(12, clientX + 14));
+    const y = Math.max(12, clientY - pr.height - 14);
+    wbPill.style.left = x + "px";
+    wbPill.style.top = y + "px";
+  }
+  function setWbHoverFromVellum(idx, e) {
+    const wb = S.wordBoxes;
+    const b = idx >= 0 ? wb.boxes[idx] : null;
+    if (wb.hoverIdx !== idx) {
+      wb.hoverIdx = idx;
+      wb.hoverWord = null;
+      wb.hoverKey = null;
+      syncWordLayerClasses();
+      markEvaHover(b);
+      stage.classList.toggle("wb-hit", !!b);
+    }
+    if (b && e) placeWbPill(b, e.clientX, e.clientY);
+    else if (wbPill) wbPill.hidden = true;
+  }
+  function setWbHoverFromEva(word, key) {
+    const wb = S.wordBoxes;
+    if (wb.hoverWord === word && wb.hoverKey === key && wb.hoverIdx === -1) return;
+    wb.hoverIdx = -1;
+    wb.hoverWord = word || null;
+    wb.hoverKey = key || null;
+    syncWordLayerClasses();
+  }
+  function selectWordBox(b) {
+    if (!b) return;
+    S.wordBoxes.selWord = b.word;
+    S.wordBoxes.selKey = b.key || null;
+    syncWordLayerClasses();
+    if (b.page && b.n) {
+      highlightJump({ page: b.page, n: b.n, word: b.word, i: b.i >= 0 ? b.i : undefined }, false);
+    } else {
+      markSelectedWord(b.word);
+    }
+    openNote("word", { word: b.word, page: b.page || undefined, n: b.n || undefined }, "EVA word · " + b.word);
+  }
 
   // ------------------------------------------------------------ drawing overlay
   const overlay = $("#overlay");
@@ -460,8 +644,17 @@
       gesture = { kind: "label", x: p.x, y: p.y };
     }
   });
+  stage.addEventListener("pointerleave", () => { setWbHoverFromVellum(-1, null); });
   stage.addEventListener("pointermove", (e) => {
-    if (!gesture) return;
+    if (!gesture) {
+      if (!sheet.hidden && wbInteractive() && !(e.target.closest && e.target.closest("[data-id]"))) {
+        setWbHoverFromVellum(hitWordBox(svgPoint(e)), e);
+      } else if (S.wordBoxes.hoverIdx !== -1) {
+        setWbHoverFromVellum(-1, null);
+      }
+      return;
+    }
+    if (S.wordBoxes.hoverIdx !== -1) setWbHoverFromVellum(-1, null);
     if (gesture.kind === "move") {
       if (!gesture.moved && Math.hypot(e.clientX - gesture.cx, e.clientY - gesture.cy) < 4) return;
       if (!gesture.moved) { gesture.moved = true; snapshot(); }
@@ -518,6 +711,13 @@
         return;
       }
     }
+    if (g.kind === "pan" && wbInteractive() && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 5) {
+      const idx = hitWordBox(svgPoint(e));
+      if (idx >= 0) {
+        selectWordBox(S.wordBoxes.boxes[idx]);
+        return;
+      }
+    }
     if (g.kind === "stroke") {
       snapshot();
       S.draw.items.push(g.item);
@@ -566,6 +766,7 @@
     S.draw.tool = t;
     document.querySelectorAll(".tool").forEach((b) => b.classList.toggle("is-on", b.dataset.tool === t));
     stage.classList.toggle("tool-draw", S.draw.on && t !== "pan");
+    if (!wbInteractive()) setWbHoverFromVellum(-1, null);
   }
   function renderSwatches() {
     const box = $("#swatches");
@@ -934,7 +1135,15 @@
           s.dataset.i = i;
           if (wordNotes.has(w)) s.removeAttribute("title");
           else s.title = w + " · open word note paper and concordance";
-          s.onclick = () => openNote("word", { word: w, page: pg.page, n: ln.n }, "EVA word · " + w);
+          s.onclick = () => {
+            const key = pg.page + ":" + ln.n + ":" + i;
+            S.wordBoxes.selWord = w;
+            S.wordBoxes.selKey = key;
+            syncWordLayerClasses();
+            const exact = S.wordBoxes.boxes.find((b) => b.key === key) || S.wordBoxes.boxes.find((b) => b.word === w);
+            if (exact) panToWordBox(exact);
+            openNote("word", { word: w, page: pg.page, n: ln.n }, "EVA word · " + w);
+          };
           ws.appendChild(s);
           const sep = ln.seps[i];
           if (sep) {
@@ -959,13 +1168,24 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitGlyphSpacing($("#trans-body")); fitGlyphSpacing($("#note-body")); });
     if (jump) highlightJump(jump);
   }
-  function highlightJump(jump) {
+  function highlightJump(jump, panVellum = true) {
     document.querySelectorAll(".w.is-sel").forEach((x) => x.classList.remove("is-sel"));
     const row = document.querySelector('.ln[data-page="' + jump.page + '"][data-n="' + jump.n + '"]');
-    if (!row) return;
-    const w = [...row.querySelectorAll(".w")].find((x) => x.dataset.word === jump.word && (jump.i == null || Number(x.dataset.i) === jump.i));
-    if (w) w.classList.add("is-sel");
-    row.scrollIntoView({ block: "center" });
+    if (row) {
+      const w = [...row.querySelectorAll(".w")].find((x) => x.dataset.word === jump.word && (jump.i == null || Number(x.dataset.i) === jump.i));
+      if (w) w.classList.add("is-sel");
+      row.scrollIntoView({ block: "center" });
+    }
+    if (jump && jump.word) {
+      const key = (jump.page && jump.n && jump.i != null) ? (jump.page + ":" + jump.n + ":" + jump.i) : null;
+      S.wordBoxes.selWord = jump.word;
+      S.wordBoxes.selKey = key;
+      syncWordLayerClasses();
+      if (panVellum) {
+        const b = (key && S.wordBoxes.boxes.find((x) => x.key === key)) || S.wordBoxes.boxes.find((x) => x.word === jump.word);
+        if (b) panToWordBox(b);
+      }
+    }
   }
   function markSelectedWord(word) {
     document.querySelectorAll(".w.is-sel").forEach((x) => x.classList.remove("is-sel"));
@@ -1151,7 +1371,14 @@
     $("#note").hidden = false;
     $("#note-kind").textContent = kind === "word" ? "word note" : kind === "line" ? "line note" : kind === "region" ? "region note" : "folio note";
     paintNoteTitle();
-    if (kind === "word") markSelectedWord(ref.word);
+    if (kind === "word") {
+      markSelectedWord(ref.word);
+      S.wordBoxes.selWord = ref.word;
+      if (S.wordBoxes.selKey && !S.wordBoxes.boxes.some((b) => b.key === S.wordBoxes.selKey && b.word === ref.word)) {
+        S.wordBoxes.selKey = null;
+      }
+      syncWordLayerClasses();
+    }
     renderOverlay();
     await renderNote();
   }
@@ -1179,6 +1406,9 @@
     S.note = null;
     $("#note").hidden = true;
     document.querySelectorAll(".w.is-sel").forEach((x) => x.classList.remove("is-sel"));
+    S.wordBoxes.selWord = null;
+    S.wordBoxes.selKey = null;
+    syncWordLayerClasses();
     if (S.draw.wordBox) cancelWordBox();
     renderOverlay();
   }
@@ -1276,6 +1506,7 @@
       const s = $("#note-saved");
       if (s) s.textContent = "saved";
       if (S.data) renderTranscription(S.data);
+      renderWordLayer();
       renderOverlay();
       refreshHover();
     } catch (err) {
@@ -1566,6 +1797,24 @@
     $("#zoom-out").onclick = () => zoomAt(0.8);
     $("#view-fit").onclick = fitView;
     $("#view-100").onclick = () => { S.view.scale = 1; S.view.px = 0; S.view.py = 0; applyView(); };
+    $("#toggle-word-boxes").onclick = () => {
+      if (!S.wordBoxes.boxes.length) return;
+      S.wordBoxes.show = !S.wordBoxes.show;
+      syncWordBoxButton();
+    };
+    $("#trans-body").addEventListener("pointerover", (e) => {
+      const wEl = e.target.closest && e.target.closest(".w");
+      if (!wEl) return;
+      const row = wEl.closest(".ln");
+      const key = row ? (row.dataset.page + ":" + row.dataset.n + ":" + wEl.dataset.i) : null;
+      setWbHoverFromEva(wEl.dataset.word, key);
+    });
+    $("#trans-body").addEventListener("pointerout", (e) => {
+      const wEl = e.target.closest && e.target.closest(".w");
+      if (!wEl) return;
+      if (e.relatedTarget && wEl.contains(e.relatedTarget)) return;
+      setWbHoverFromEva(null, null);
+    });
     $("#view-reset").onclick = () => resetView(false);
     $("#flip-h").onclick = () => { S.view.fh = !S.view.fh; applyView(); };
     $("#flip-v").onclick = () => { S.view.fv = !S.view.fv; applyView(); };
@@ -1880,6 +2129,7 @@
     ["Show or hide the folio browser", "Ctrl B"],
     ["Show or hide the transcription", "Ctrl T"],
     ["Draw on vellum", "Ctrl D"],
+    ["Show or hide word outlines", "W"],
     ["Undo a vellum mark", "Ctrl Z"],
     ["Zoom in / out", "Wheel"],
     ["Keyboard shortcuts", "?"],
@@ -1894,6 +2144,7 @@
     sheet("Sources & credits",
       "<p>Yale Beinecke MS 408 images, Yale University Library, public domain.</p>" +
       "<p>ZL transliteration (IVTFF 2.0, EVA), voynich.nu, CC0.</p>" +
+      "<p>Word bounding boxes: The Voynichese Project (Copyright 2014, Apache License 2.0) and Voynich Spatial Data for the Nine Rosettes foldout f85v–f86r (Alessandro Placa, CC BY 4.0).</p>" +
       "<p>The manuscript and the transcription are read only; the notes and drawings are ours.</p>", "credits");
   }
   $("#shortcuts-btn").addEventListener("click", showShortcuts);
@@ -1906,6 +2157,7 @@
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") { e.preventDefault(); hideBtn.click(); syncRail(); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "t") { e.preventDefault(); $("#toggle-trans").click(); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") { e.preventDefault(); $("#toggle-vellum").click(); }
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "w") { const wbBtn = $("#toggle-word-boxes"); if (wbBtn && !wbBtn.hidden) { e.preventDefault(); wbBtn.click(); } }
     if (e.key === "?" && !e.ctrlKey && !e.metaKey) { e.preventDefault(); showShortcuts(); }
   });
 })();

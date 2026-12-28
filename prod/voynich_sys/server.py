@@ -178,7 +178,19 @@ def load_transcription() -> tuple[dict, list[str]]:
 
 FOLIOS = load_folios()
 FOLIO_BY_ID = {f["id"]: f for f in FOLIOS}
+def load_word_boxes() -> tuple[dict, int]:
+    p = BASE / "word_boxes.json"
+    if not p.is_file():
+        return {}, 10000
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        return raw.get("folios") or {}, int(raw.get("scale") or 10000)
+    except (OSError, ValueError):
+        return {}, 10000
+
+
 PAGES, PAGE_ORDER = load_transcription()
+WORD_BOXES, WORD_BOXES_SCALE = load_word_boxes()
 PAGE_TO_FOLIO: dict[str, str] = {}
 for f in FOLIOS:
     for p in f.get("pages", []):
@@ -708,6 +720,8 @@ class Handler(BaseHTTPRequestHandler):
             d = folio_public(f)
             d["transcription"] = pages
             d["vellum"] = vellum_get(fid)
+            d["word_boxes"] = WORD_BOXES.get(fid, [])
+            d["word_boxes_scale"] = WORD_BOXES_SCALE
             return self.send_json(200, d)
         if path == "/api/concordance":
             w = (qs.get("word") or [""])[0].strip()
