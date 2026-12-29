@@ -17,7 +17,11 @@ region box and a note paper opens for it. The manuscript and the transcription
 are only ever read; your notes and drawings are yours, and they are saved as
 plain files on your own computer.
 
-![EMS Voynich Bench with folio f1r, the EVA transcription in mirrored glyphs, and a word note](screenshot.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/emsvoynich-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/emsvoynich-light.png">
+  <img alt="emsVOYNICH showing Voynich manuscript folio f1r, a list of folios, and the transcribed glyphs." src="docs/screenshots/emsvoynich-light.png" width="100%">
+</picture>
 
 ## What works today
 
@@ -104,7 +108,7 @@ downloaded images stay on your computer.
 | Path | What it is |
 |---|---|
 | `header.png` | README header banner |
-| `screenshot.png` | screenshot of the bench with folio f1r open |
+| `docs/screenshots/emsvoynich-dark.png`, `docs/screenshots/emsvoynich-light.png` | screenshot of the bench with folio f1r open |
 | `run-standalone.py` | starts the server and opens it in the browser |
 | `run-browser.bat` | Windows launcher that calls `run-standalone.py` |
 | `run.bat` | Windows launcher for the Pocket ROM deck host, when run inside the collection |
