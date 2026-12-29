@@ -1,4 +1,8 @@
-![EMS Voynich Bench](header.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner/emsvoynich-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/banner/emsvoynich-banner-light.png">
+  <img alt="emsVOYNICH: A reading bench for the Voynich manuscript and your notes." src="docs/banner/emsvoynich-banner-light.png" width="100%">
+</picture>
 
 # EMS VOYNICH BENCH · elle.evb
 
