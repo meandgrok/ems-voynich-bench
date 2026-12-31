@@ -34,7 +34,9 @@ plain files on your own computer.
   background, with Pause and Cancel.
 - **Lightbox.** Wheel zoom, drag to pan, Fit, 100% and Reset. Flip H (mirror),
   Flip V, 90° counter-clockwise, 90° clockwise, 180°, and a free-angle dial from
-  -180° to +180°. Contrast and Invert help with faded ink.
+  -180° to +180°. Contrast and Invert help with faded ink. Each folio remembers
+  its own contrast and brightness, including after restarting the ROM. Reset in
+  Image / Levels restores that folio's defaults.
 - **Draw on vellum.** Ink Pen, Highlighter, Region Box, Text Label, Select / Pan,
   Undo, Hide Layer and Clear. Marks are kept in folio image coordinates, so they
   follow mirror, flip, rotation and zoom.

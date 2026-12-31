@@ -18,10 +18,14 @@ store/
   folio/<folio>.rosedoc          notes on a whole folio image            ^EVB-F1R
   region/<folio>-<box>.rosedoc   notes on a drawn region box             ^EVB-F1R.R<box>
   vellum/<folio>.yaml            drawings, highlights, boxes, labels on that folio
+  paper-settings.json            remembered contrast and brightness, by folio id
 ```
 
 Each `.rosedoc` holds `rosedoc.yaml` (identity: crate, title, created, kind, cite, plus an `evb:` block), `file.md` (fragments as `### kind` headings), `meta.yaml`, `cu-tags.yaml`, `cabinet.notes`.
 
 `store/vellum/<folio>.yaml` lists items in folio image pixel coordinates: `ink` and `highlight` (points, color, width), `box` (x, y, w, h, label), `label` (x, y, text).
+
+Each folio remembers its own contrast and brightness. Missing entries use 100% for both.
+Reset in Image / Levels saves the defaults for the current folio only.
 
 Writes are atomic (temp file + rename) under one lock. `store/` is gitignored.

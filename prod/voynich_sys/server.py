@@ -583,6 +583,54 @@ def vellum_index() -> list[str]:
     return sorted(p.stem for p in d.glob("*.yaml")) if d.is_dir() else []
 
 
+# ------------------------------------------------------------------ per-folio contrast and brightness
+def valid_paper_settings(contrast, brightness) -> bool:
+    return (type(contrast) is int and 50 <= contrast <= 250
+            and type(brightness) is int and 50 <= brightness <= 200)
+
+
+def paper_settings_get() -> dict:
+    p = STORE / "paper-settings.json"
+    with WRITE_LOCK:
+        if not p.exists():
+            return {}
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("invalid paper settings")
+        return {fid: {"contrast": v["contrast"], "brightness": v["brightness"]}
+                for fid, v in data.items()
+                if fid in FOLIO_BY_ID and isinstance(v, dict)
+                and valid_paper_settings(v.get("contrast"), v.get("brightness"))}
+
+
+PAPER_REVISIONS: dict[tuple[str, str], int] = {}
+
+
+def paper_settings_put(fid: str, contrast: int, brightness: int, client=None, revision=None) -> dict:
+    p = STORE / "paper-settings.json"
+    with WRITE_LOCK:
+        key = (client, fid)
+        tracked = isinstance(client, str) and type(revision) is int
+        if tracked and revision <= PAPER_REVISIONS.get(key, -1):
+            return paper_settings_get().get(fid, {"contrast": 100, "brightness": 100})
+        try:
+            data = paper_settings_get()
+        except ValueError:
+            # Keep a damaged file for recovery instead of overwriting it.
+            backup = p.with_name("paper-settings.damaged-" + str(time.time_ns()) + ".json")
+            p.replace(backup)
+            data = {}
+        value = {"contrast": contrast, "brightness": brightness}
+        if contrast == 100 and brightness == 100:
+            data.pop(fid, None)
+        else:
+            data[fid] = value
+        atomic_write(p, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        if tracked:
+            PAPER_REVISIONS[key] = revision
+        return value
+
+
 # ------------------------------------------------------------------ concordance
 def concordance(word: str, exclude_page: str = "", exclude_n: str = "") -> dict:
     hits = CONC.get(word, [])
@@ -703,8 +751,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_bytes(204, b"", "image/x-icon")
         if path == "/api/health":
             return self.send_json(200, {"ok": True, "rom": "EMS-VOYNICH-BENCH", "sku": "elle.evb", "port": PORT, "version": _rom_version(), "skins_found": _SK.is_dir()})
+        if path == "/api/paper-settings":
+            try:
+                return self.send_json(200, {"folios": paper_settings_get()})
+            except (OSError, ValueError):
+                return self.send_json(500, {"error": "could not read paper settings"})
         if path == "/api/folios":
-            return self.send_json(200, {"folios": [folio_public(f) for f in FOLIOS], "sections": SECTIONS,
+            try:
+                prefs, prefs_error = paper_settings_get(), False
+            except (OSError, ValueError):
+                prefs, prefs_error = {}, True
+            return self.send_json(200, {"paper_settings": prefs, "paper_settings_error": prefs_error,
+                                        "folios": [folio_public(f) for f in FOLIOS], "sections": SECTIONS,
                                         "stats": {"canvases": len(FOLIOS), "eva_pages": len(PAGE_ORDER), "words": TOTAL_WORDS, "vocab": len(CONC)},
                                         "vellum": vellum_index(), "notes": notes_index()})
         if path == "/api/folio":
@@ -763,6 +821,27 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_PUT(self) -> None:
         path = urlparse(self.path).path
+        if path == "/api/paper-settings":
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                if n <= 0 or n > 4096:
+                    raise ValueError("bad body")
+                body = json.loads(self.rfile.read(n).decode("utf-8"))
+                if not isinstance(body, dict):
+                    raise ValueError("bad body")
+            except ValueError:
+                return self.send_json(400, {"error": "bad paper settings"})
+            fid = body.get("folio")
+            if not isinstance(fid, str) or fid not in FOLIO_BY_ID:
+                return self.send_json(404, {"error": "no such folio"})
+            contrast, brightness = body.get("contrast"), body.get("brightness")
+            if not valid_paper_settings(contrast, brightness):
+                return self.send_json(400, {"error": "contrast must be 50-250 and brightness 50-200, in whole numbers"})
+            try:
+                saved = paper_settings_put(fid, contrast, brightness, body.get("client"), body.get("revision"))
+            except (OSError, ValueError):
+                return self.send_json(500, {"error": "could not save paper settings"})
+            return self.send_json(200, {"folio": fid, **saved})
         body = self.read_body()
         if path == "/api/note":
             d = note_put(str(body.get("kind") or ""), body.get("ref") or {}, body.get("fragments") or [])

@@ -23,7 +23,7 @@
     if (!r.ok) throw new Error(path + " " + r.status);
     return r.json();
   }
-  const put = (path, body) => api(path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const put = (path, body) => api(path, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: path === "/api/paper-settings" });
   const post = (path) => api(path, { method: "POST" });
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function status(msg) { $("#status").textContent = msg || ""; }
@@ -178,7 +178,9 @@
       sheet.style.height = img.naturalHeight + "px";
       $("#overlay").setAttribute("viewBox", "0 0 " + img.naturalWidth + " " + img.naturalHeight);
       $("#word-layer").setAttribute("viewBox", "0 0 " + img.naturalWidth + " " + img.naturalHeight);
+      shownFolio = id;
       if (prev !== id) resetView(false);
+      else restorePaperPrefs();
       applyView();
       f.saved = true;
       f.thumb_saved = true;
@@ -186,6 +188,9 @@
       st.textContent = "saved locally · " + img.naturalWidth + "×" + img.naturalHeight;
     } else {
       sheet.hidden = true;
+      shownFolio = id;
+      restorePaperPrefs();
+      applyView();
       $("#stage-msg").hidden = false;
       $("#stage-msg").textContent = "This folio is not saved locally and Yale could not be reached.";
       st.textContent = "not available offline yet";
@@ -212,6 +217,63 @@
     let i = list.findIndex((f) => f.id === S.cur);
     i = i < 0 ? 0 : Math.max(0, Math.min(list.length - 1, i + dir));
     openFolio(list[i].id);
+  }
+
+  // ------------------------------------------------------------ remembered contrast and brightness, per folio
+  let shownFolio = null;
+  const paperPrefs = new Map();
+  const paperDirty = new Set();
+  const paperClient = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+  let paperRevision = 0;
+  let paperSaving = null;
+  let paperInFlight = null;
+
+  function restorePaperPrefs() {
+    const p = (shownFolio && paperPrefs.get(shownFolio)) || { contrast: 100, brightness: 100 };
+    S.view.contrast = p.contrast;
+    S.view.brightness = p.brightness;
+  }
+  function sendPaperPrefs(fid) {
+    const p = paperPrefs.get(fid);
+    return put("/api/paper-settings", { folio: fid, contrast: p.contrast, brightness: p.brightness,
+                                      client: paperClient, revision: ++paperRevision });
+  }
+  function savePaperPrefs() {
+    if (paperSaving) return paperSaving;
+    paperSaving = (async () => {
+      await Promise.resolve();
+      try {
+        while (paperDirty.size) {
+          const fid = paperDirty.values().next().value;
+          paperDirty.delete(fid);
+          paperInFlight = fid;
+          try {
+            await sendPaperPrefs(fid);
+          } catch (err) {
+            paperDirty.add(fid);
+            status("");
+            status("could not save contrast and brightness");
+            break;
+          } finally {
+            paperInFlight = null;
+          }
+        }
+      } finally {
+        paperSaving = null;
+      }
+    })();
+    return paperSaving;
+  }
+  function rememberPaperPrefs() {
+    if (!shownFolio) return;
+    paperPrefs.set(shownFolio, { contrast: S.view.contrast, brightness: S.view.brightness });
+    paperDirty.add(shownFolio);
+    savePaperPrefs();
+  }
+  function flushPaperPrefsOnClose() {
+    const ids = new Set(paperDirty);
+    if (paperInFlight) ids.add(paperInFlight);
+    for (const fid of ids) sendPaperPrefs(fid).catch(() => {});
   }
 
   // ------------------------------------------------------------ view transform
@@ -274,6 +336,7 @@
     v.contrast = 100; v.brightness = 100; v.black = 0; v.white = 100; v.gamma = 1; v.invert = false;
     updateLevels();
     applyView();
+    rememberPaperPrefs();
   }
   function setZoom(scale) {
     zoomAt(Math.max(0.02, Math.min(12, scale)) / S.view.scale);
@@ -305,7 +368,7 @@
   function resetView(keepFilters = false) {
     const v = S.view;
     v.rot = 0; v.fh = false; v.fv = false; v.px = 0; v.py = 0;
-    if (!keepFilters) { v.contrast = 100; v.brightness = 100; v.black = 0; v.white = 100; v.gamma = 1; v.invert = false; updateLevels(); }
+    if (!keepFilters) { restorePaperPrefs(); v.black = 0; v.white = 100; v.gamma = 1; v.invert = false; updateLevels(); }
     v.scale = fitScale();
     applyView();
   }
@@ -1830,7 +1893,7 @@
     $("#rot-dial").oninput = (e) => { S.view.rot = Number(e.target.value); applyView(); };
     $("#rot-reset").onclick = () => { S.view.rot = 0; S.view.fh = false; S.view.fv = false; applyView(); };
     for (const [id, key] of [["contrast", "contrast"], ["brightness", "brightness"], ["black", "black"], ["white", "white"], ["gamma", "gamma"]]) {
-      $("#fx-" + id).oninput = (e) => { S.view[key] = Number(e.target.value); if (key === "black" || key === "white" || key === "gamma") updateLevels(); applyView(); };
+      $("#fx-" + id).oninput = (e) => { S.view[key] = Number(e.target.value); if (key === "black" || key === "white" || key === "gamma") updateLevels(); if (key === "contrast" || key === "brightness") rememberPaperPrefs(); applyView(); };
     }
     $("#fx-invert").onclick = () => { S.view.invert = !S.view.invert; applyView(); };
     $("#fx-reset").onclick = resetFx;
@@ -1887,6 +1950,7 @@
       if (e.key === "ArrowRight" && e.altKey) stepFolio(1);
     });
     window.addEventListener("beforeunload", () => { flushVellum(); });
+    window.addEventListener("pagehide", flushPaperPrefsOnClose);
   }
 
   async function boot() {
@@ -1900,10 +1964,12 @@
     S.sections = d.sections;
     S.stats = d.stats;
     S.vellumSet = new Set(d.vellum || []);
+    for (const [fid, p] of Object.entries(d.paper_settings || {})) paperPrefs.set(fid, p);
     S.notes = d.notes || S.notes;
     renderSections();
     renderThumbs();
     status(d.stats.canvases + " images · " + d.stats.eva_pages + " EVA pages · " + d.stats.words + " EVA words");
+    if (d.paper_settings_error) setTimeout(() => status("could not read saved contrast and brightness"), 0);
     const want = new URLSearchParams(location.search).get("folio");
     await openFolio(want && S.byId.has(want) ? want : "f1r");
     const dl = await api("/api/download/status");
